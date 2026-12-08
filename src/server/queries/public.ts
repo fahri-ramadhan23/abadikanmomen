@@ -62,27 +62,29 @@ export async function getPublicSiteConfig(): Promise<PublicSiteConfig> {
 }
 
 export async function getPublicPackages(): Promise<PublicPackageView[]> {
-  try {
-    const packages = await db.package.findMany({
-      where: { isActive: true },
-      orderBy: { sortOrder: "asc" },
-    });
+  if (process.env.DATABASE_URL) {
+    try {
+      const packages = await db.package.findMany({
+        where: { isActive: true },
+        orderBy: { sortOrder: "asc" },
+      });
 
-    if (packages.length > 0) {
-      return packages.map((pkg) => ({
-        id: pkg.id,
-        slug: pkg.slug,
-        name: pkg.name,
-        description: pkg.description,
-        price: pkg.price,
-        durationMonths: pkg.durationMonths,
-        maxPhotos: pkg.maxPhotos,
-        features: pkg.features,
-        isPopular: pkg.isPopular,
-      }));
+      if (packages.length > 0) {
+        return packages.map((pkg) => ({
+          id: pkg.id,
+          slug: pkg.slug,
+          name: pkg.name,
+          description: pkg.description,
+          price: pkg.price,
+          durationMonths: pkg.durationMonths,
+          maxPhotos: pkg.maxPhotos,
+          features: pkg.features,
+          isPopular: pkg.isPopular,
+        }));
+      }
+    } catch {
+      // Fallback to static seed definitions when database is unreachable
     }
-  } catch {
-    // Fallback to static seed definitions when database is offline during build
   }
 
   return DEFAULT_PACKAGES.map((pkg) => ({
@@ -99,25 +101,27 @@ export async function getPublicPackages(): Promise<PublicPackageView[]> {
 }
 
 export async function getPublicThemes(): Promise<PublicThemeView[]> {
-  try {
-    const themes = await db.theme.findMany({
-      where: { isActive: true },
-      orderBy: { sortOrder: "asc" },
-    });
+  if (process.env.DATABASE_URL) {
+    try {
+      const themes = await db.theme.findMany({
+        where: { isActive: true },
+        orderBy: { sortOrder: "asc" },
+      });
 
-    if (themes.length > 0) {
-      return themes.map((t) => ({
-        id: t.id,
-        slug: t.slug,
-        name: t.name,
-        description: t.description,
-        previewImage: t.previewImage,
-        accentColor: t.accentColor,
-        isPremium: t.isPremium,
-      }));
+      if (themes.length > 0) {
+        return themes.map((t) => ({
+          id: t.id,
+          slug: t.slug,
+          name: t.name,
+          description: t.description,
+          previewImage: t.previewImage,
+          accentColor: t.accentColor,
+          isPremium: t.isPremium,
+        }));
+      }
+    } catch {
+      // Fallback to static seed definitions when database is unreachable
     }
-  } catch {
-    // Fallback to static seed definitions when database is offline during build
   }
 
   return DEFAULT_THEMES.map((t) => ({
