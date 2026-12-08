@@ -1,0 +1,274 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum InvitationStatus {
+  DRAFT
+  MENUNGGU_PEMBAYARAN
+  AKTIF
+  KEDALUWARSA
+}
+
+enum SalutationType {
+  ISLAMI
+  UMUM
+  KRISTIANI
+}
+
+enum EventType {
+  AKAD
+  RESEPSI
+}
+
+enum RsvpStatus {
+  HADIR
+  TIDAK_HADIR
+}
+
+enum GiftType {
+  BANK
+  EWALLET
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+model User {
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         Role         @default(USER)
+  isActive     Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  invitations  Invitation[]
+  orders       Order[]
+
+  @@index([email])
+  @@index([role])
+}
+
+model Package {
+  id              String       @id @default(cuid())
+  slug            String       @unique
+  name            String
+  description     String       @default("")
+  price           Int
+  durationMonths  Int
+  maxPhotos       Int
+  features        String[]
+  hasMusic        Boolean      @default(false)
+  hasWishes       Boolean      @default(false)
+  hasDigitalGift  Boolean      @default(false)
+  hasLoveStory    Boolean      @default(false)
+  removeWatermark Boolean      @default(false)
+  customSlug      Boolean      @default(false)
+  allThemes       Boolean      @default(false)
+  isPopular       Boolean      @default(false)
+  isActive        Boolean      @default(true)
+  sortOrder       Int          @default(0)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  invitations     Invitation[]
+  orders          Order[]
+
+  @@index([slug])
+  @@index([isActive])
+}
+
+model Theme {
+  id           String       @id @default(cuid())
+  slug         String       @unique
+  name         String
+  description  String
+  previewImage String
+  accentColor  String       @default("#B8935A")
+  isPremium    Boolean      @default(false)
+  isActive     Boolean      @default(true)
+  sortOrder    Int          @default(0)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  invitations  Invitation[]
+
+  @@index([slug])
+  @@index([isActive, sortOrder])
+}
+
+model Invitation {
+  id           String           @id @default(cuid())
+  userId       String
+  themeId      String
+  packageId    String?
+  slug         String           @unique
+  status       InvitationStatus @default(DRAFT)
+  salutation   SalutationType   @default(ISLAMI)
+  groomName    String           @default("")
+  brideName    String           @default("")
+  groomNick    String           @default("")
+  brideNick    String           @default("")
+  groomParents String           @default("")
+  brideParents String           @default("")
+  groomPhoto   String?
+  bridePhoto   String?
+  groomBio     String?
+  brideBio     String?
+  openingText  String           @default("")
+  closingText  String           @default("")
+  musicUrl     String?
+  expiresAt    DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  theme        Theme            @relation(fields: [themeId], references: [id])
+  package      Package?         @relation(fields: [packageId], references: [id])
+  events       Event[]
+  gallery      GalleryPhoto[]
+  loveStories  LoveStory[]
+  guests       Guest[]
+  rsvps        Rsvp[]
+  wishes       Wish[]
+  giftAccounts GiftAccount[]
+  orders       Order[]
+
+  @@index([slug])
+  @@index([userId])
+  @@index([status])
+  @@index([themeId])
+}
+
+model Event {
+  id           String     @id @default(cuid())
+  invitationId String
+  type         EventType
+  date         DateTime
+  startTime    String
+  endTime      String?
+  venueName    String
+  address      String
+  mapsUrl      String?
+
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId])
+}
+
+model GalleryPhoto {
+  id           String     @id @default(cuid())
+  invitationId String
+  url          String
+  caption      String?
+  order        Int        @default(0)
+
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId, order])
+}
+
+model LoveStory {
+  id           String     @id @default(cuid())
+  invitationId String
+  title        String
+  date         String
+  body         String
+  order        Int        @default(0)
+
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId, order])
+}
+
+model Guest {
+  id           String     @id @default(cuid())
+  invitationId String
+  name         String
+  phone        String?
+  sentAt       DateTime?
+  createdAt    DateTime   @default(now())
+
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId])
+}
+
+model Rsvp {
+  id           String     @id @default(cuid())
+  invitationId String
+  guestName    String
+  status       RsvpStatus
+  guestCount   Int        @default(1)
+  createdAt    DateTime   @default(now())
+
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId])
+  @@index([status])
+}
+
+model Wish {
+  id           String     @id @default(cuid())
+  invitationId String
+  name         String
+  message      String
+  createdAt    DateTime   @default(now())
+
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId, createdAt])
+}
+
+model GiftAccount {
+  id            String     @id @default(cuid())
+  invitationId  String
+  type          GiftType   @default(BANK)
+  provider      String
+  accountName   String
+  accountNumber String
+  qrUrl         String?
+
+  invitation    Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([invitationId])
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  userId        String
+  invitationId  String
+  packageId     String
+  amount        Int
+  status        OrderStatus @default(PENDING)
+  paymentMethod String?
+  paidAt        DateTime?
+  note          String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invitation    Invitation  @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  package       Package     @relation(fields: [packageId], references: [id])
+
+  @@index([userId])
+  @@index([invitationId])
+  @@index([status])
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
