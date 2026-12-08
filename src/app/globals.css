@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory: #FAF7F2;
+  --sand: #EFE6DA;
+  --gold: #B8935A;
+  --deep-green: #2F3E36;
+  --charcoal: #24211E;
+  --blush: #E8CFC4;
+
+  --rgb-ivory: 250 247 242;
+  --rgb-sand: 239 230 218;
+  --rgb-gold: 184 147 90;
+  --rgb-deep-green: 47 62 54;
+  --rgb-charcoal: 36 33 30;
+  --rgb-blush: 232 207 196;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ivory);
+    color: var(--charcoal);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-ivory text-charcoal font-body antialiased selection:bg-gold/20 selection:text-charcoal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gold-hairline {
+    @apply border border-gold/30;
+  }
+
+  .gold-divider {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(184, 147, 90, 0.55) 50%,
+      transparent 100%
+    );
+    height: 1px;
+  }
+}
