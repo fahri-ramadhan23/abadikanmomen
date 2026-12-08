@@ -43,7 +43,17 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col">
-        <Providers>{children}</Providers>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-xl focus:bg-deep-green focus:px-4 focus:py-2.5 focus:text-xs focus:font-medium focus:text-ivory focus:shadow-soft"
+        >
+          Lewati ke konten utama
+        </a>
+        <Providers>
+          <div id="main-content" className="flex min-h-screen flex-1 flex-col">
+            {children}
+          </div>
+        </Providers>
       </body>
     </html>
   );

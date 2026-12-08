@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema, type RegisterInput } from "@/lib/validations";
@@ -13,6 +13,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 export function RegisterForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const paketParam = searchParams.get("paket");
   const [serverError, setServerError] = React.useState<string | null>(null);
 
   const {
@@ -37,7 +39,10 @@ export function RegisterForm() {
       return;
     }
 
-    router.push(result.redirectTo ?? "/dashboard");
+    const destination = paketParam
+      ? `/dashboard/undangan/baru?paket=${encodeURIComponent(paketParam)}`
+      : result.redirectTo ?? "/dashboard";
+    router.push(destination);
     router.refresh();
   }
 
