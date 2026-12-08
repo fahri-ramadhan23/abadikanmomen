@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Badge, Card } from "@/components/ui/card";
 import { useToast } from "@/components/ui/toast";
 import { createDraftInvitationAction } from "@/server/actions/invitation";
+import { COLOR_PALETTES, THEME_DEFAULT_PALETTE } from "@/lib/palettes";
 import { formatRupiah, cn } from "@/lib/utils";
 import type { PublicPackageView, PublicThemeView } from "@/server/queries/public";
 
@@ -17,7 +18,7 @@ export const BUILDER_STEPS: StepItem[] = [
   { id: 2, title: "Data Mempelai", shortTitle: "Mempelai" },
   { id: 3, title: "Jadwal Acara", shortTitle: "Acara" },
   { id: 4, title: "Galeri Foto", shortTitle: "Galeri" },
-  { id: 5, title: "Love Story", shortTitle: "Cerita" },
+  { id: 5, title: "Cerita & Game", shortTitle: "Cerita/Game" },
   { id: 6, title: "Amplop Digital", shortTitle: "Amplop" },
   { id: 7, title: "Musik Latar", shortTitle: "Musik" },
   { id: 8, title: "Pengaturan", shortTitle: "Pengaturan" },
@@ -38,6 +39,9 @@ export function NewInvitationStarter({
   const [selectedTheme, setSelectedTheme] = React.useState<string>(
     themes[0]?.slug ?? "klasik-emas"
   );
+  const [selectedPalette, setSelectedPalette] = React.useState<string>(
+    THEME_DEFAULT_PALETTE[themes[0]?.slug ?? "klasik-emas"] ?? "klasik-emas"
+  );
   const [selectedPackage, setSelectedPackage] = React.useState<string>(
     packages.find((p) => p.slug === initialPackageSlug)?.slug ??
       packages.find((p) => p.isPopular)?.slug ??
@@ -51,6 +55,7 @@ export function NewInvitationStarter({
     const res = await createDraftInvitationAction({
       themeSlugOrId: selectedTheme,
       packageSlugOrId: selectedPackage,
+      colorPalette: selectedPalette,
     });
 
     if (!res.ok || !res.id) {
@@ -103,7 +108,12 @@ export function NewInvitationStarter({
               <button
                 key={theme.slug}
                 type="button"
-                onClick={() => setSelectedTheme(theme.slug)}
+                onClick={() => {
+                  setSelectedTheme(theme.slug);
+                  setSelectedPalette(
+                    THEME_DEFAULT_PALETTE[theme.slug] ?? "klasik-emas"
+                  );
+                }}
                 className={cn(
                   "group flex flex-col overflow-hidden rounded-2xl border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
                   active
@@ -141,6 +151,55 @@ export function NewInvitationStarter({
               </button>
             );
           })}
+        </div>
+
+        <div className="mt-8 border-t border-gold/20 pt-6">
+          <h3 className="font-heading text-xl font-semibold text-charcoal">
+            Pilih Palet Warna Undangan (10 Warna Tersedia)
+          </h3>
+          <p className="mt-0.5 text-xs text-charcoal/65">
+            Bebas padukan tema pilihan Anda dengan nuansa warna favorit.
+          </p>
+
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+            {COLOR_PALETTES.map((p) => {
+              const active = selectedPalette === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setSelectedPalette(p.id)}
+                  className={cn(
+                    "rounded-xl border p-3 text-left transition-all",
+                    active
+                      ? "border-gold bg-ivory ring-2 ring-gold/35"
+                      : "border-gold/20 bg-white hover:border-gold/45"
+                  )}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className="h-4 w-4 rounded-full border border-black/10"
+                      style={{ backgroundColor: p.bg }}
+                    />
+                    <span
+                      className="h-4 w-4 rounded-full border border-black/10"
+                      style={{ backgroundColor: p.surface }}
+                    />
+                    <span
+                      className="h-4 w-4 rounded-full border border-black/10"
+                      style={{ backgroundColor: p.accent }}
+                    />
+                  </div>
+                  <p className="mt-2 text-xs font-semibold text-charcoal">
+                    {p.name}
+                  </p>
+                  <p className="line-clamp-1 text-[11px] text-charcoal/60">
+                    {p.tagline}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-8 border-t border-gold/20 pt-6">

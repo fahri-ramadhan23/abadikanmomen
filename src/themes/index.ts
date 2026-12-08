@@ -3,15 +3,25 @@ import type { InvitationViewData, ThemeComponentProps } from "@/themes/types";
 import { KlasikEmasTheme } from "@/themes/klasik-emas";
 import { MinimalisPutihTheme } from "@/themes/minimalis-putih";
 import { RusticSageTheme } from "@/themes/rustic-sage";
-import { SALUTATION_PRESETS } from "@/lib/constants";
+import { RonaBlushTheme } from "@/themes/rona-blush";
+import { BiruSamudraTheme } from "@/themes/biru-samudra";
+import { TerracottaSenjaTheme } from "@/themes/terracotta-senja";
+import { SALUTATION_PRESETS, type KnownThemeSlug } from "@/lib/constants";
+import {
+  THEME_DEFAULT_PALETTE,
+  getDefaultQuizQuestions,
+} from "@/lib/palettes";
 
 export const THEME_COMPONENTS: Record<
   string,
   ComponentType<ThemeComponentProps>
 > = {
   "klasik-emas": KlasikEmasTheme,
-  "minimalis-putih": MinimalisPutihTheme,
+  "rona-blush": RonaBlushTheme,
+  "biru-samudra": BiruSamudraTheme,
+  "terracotta-senja": TerracottaSenjaTheme,
   "rustic-sage": RusticSageTheme,
+  "minimalis-putih": MinimalisPutihTheme,
 };
 
 export function resolveThemeComponent(
@@ -21,14 +31,15 @@ export function resolveThemeComponent(
 }
 
 export function buildDemoInvitationData(
-  themeSlug: "klasik-emas" | "minimalis-putih" | "rustic-sage"
+  themeSlug: KnownThemeSlug,
+  paletteOverride?: string
 ): InvitationViewData {
   const eventDate = new Date();
   eventDate.setDate(eventDate.getDate() + 64);
   eventDate.setHours(8, 0, 0, 0);
 
   const salutation =
-    themeSlug === "minimalis-putih"
+    themeSlug === "minimalis-putih" || themeSlug === "biru-samudra"
       ? "UMUM"
       : themeSlug === "rustic-sage"
         ? "KRISTIANI"
@@ -40,6 +51,8 @@ export function buildDemoInvitationData(
     id: `demo-${themeSlug}`,
     slug: `demo-${themeSlug}`,
     themeSlug,
+    colorPalette:
+      paletteOverride || THEME_DEFAULT_PALETTE[themeSlug] || "klasik-emas",
     salutation,
     salutationGreeting: preset.greeting,
     groomName: "Aras Pramudya, S.Ars.",
@@ -57,6 +70,10 @@ export function buildDemoInvitationData(
     openingText: preset.openings[0],
     closingText: preset.closings[0],
     musicUrl: "/audio/embun-pagi.wav",
+    enableGame: true,
+    quizQuestions: getDefaultQuizQuestions("Aras", "Nadia"),
+    dressCode: "Busana Formal / Batik Bernuansa Pastel & Earth Tone",
+    liveStreamUrl: "https://youtube.com",
     removeWatermark: false,
     events: [
       {
@@ -128,18 +145,26 @@ export function buildDemoInvitationData(
       {
         id: "gf-1",
         type: "BANK",
-        provider: "Bank Central Asia (BCA)",
-        accountName: "Aras Pramudya",
-        accountNumber: "8420917362",
+        provider: "SeaBank",
+        accountName: "Moh Fahri Ramadhan",
+        accountNumber: "901944928020",
         qrUrl: null,
       },
+    ],
+    gameScores: [
       {
-        id: "gf-2",
-        type: "BANK",
-        provider: "Bank Mandiri",
-        accountName: "Nadia Kusumawardhani",
-        accountNumber: "1370028491025",
-        qrUrl: null,
+        id: "gs-1",
+        guestName: "Dinda Saraswati",
+        gameType: "BOUQUET",
+        score: 145,
+        createdAt: new Date().toISOString(),
+      },
+      {
+        id: "gs-2",
+        guestName: "Raka Mahardika",
+        gameType: "QUIZ",
+        score: 100,
+        createdAt: new Date().toISOString(),
       },
     ],
     wishes: [

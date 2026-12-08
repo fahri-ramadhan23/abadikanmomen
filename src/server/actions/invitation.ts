@@ -12,6 +12,12 @@ import {
   buildWhatsAppUrl,
 } from "@/lib/constants";
 import {
+  COLOR_PALETTES,
+  THEME_DEFAULT_PALETTE,
+  getDefaultQuizQuestions,
+  type QuizQuestionItem,
+} from "@/lib/palettes";
+import {
   coupleStepSchema,
   eventItemSchema,
   giftAccountItemSchema,
@@ -32,7 +38,7 @@ async function ensureCatalogExists() {
     db.package.count(),
   ]);
 
-  if (themeCount === 0) {
+  if (themeCount < DEFAULT_THEMES.length) {
     for (const theme of DEFAULT_THEMES) {
       await db.theme.upsert({
         where: { slug: theme.slug },
@@ -70,6 +76,7 @@ async function getOwnedInvitation(
 export async function createDraftInvitationAction(input: {
   themeSlugOrId: string;
   packageSlugOrId?: string;
+  colorPalette?: string;
 }) {
   const user = await requireUser();
   await ensureCatalogExists();
@@ -84,6 +91,11 @@ export async function createDraftInvitationAction(input: {
   if (!theme) {
     return { ok: false, error: "Tema pilihan tidak ditemukan." };
   }
+
+  const validPalette =
+    COLOR_PALETTES.find((p) => p.id === input.colorPalette)?.id ??
+    THEME_DEFAULT_PALETTE[theme.slug] ??
+    "klasik-emas";
 
   const pkg = input.packageSlugOrId
     ? await db.package.findFirst({
@@ -115,6 +127,9 @@ export async function createDraftInvitationAction(input: {
       openingText: SALUTATION_PRESETS.ISLAMI.openings[0],
       closingText: SALUTATION_PRESETS.ISLAMI.closings[0],
       musicUrl: "/audio/embun-pagi.wav",
+      colorPalette: validPalette,
+      enableGame: true,
+      quizQuestions: JSON.parse(JSON.stringify(getDefaultQuizQuestions())),
       events: {
         create: [
           {
@@ -145,7 +160,8 @@ export async function createDraftInvitationAction(input: {
 export async function saveStepThemeAction(
   invitationId: string,
   themeId: string,
-  packageId?: string
+  packageId?: string,
+  colorPalette?: string
 ) {
   const user = await requireUser();
   const owned = await getOwnedInvitation(invitationId, user.id, user.role);
@@ -168,11 +184,18 @@ export async function saveStepThemeAction(
     if (pkg) validPackageId = pkg.id;
   }
 
+  const resolvedPalette =
+    colorPalette === "default"
+      ? "default"
+      : COLOR_PALETTES.find((p) => p.id === colorPalette)?.id ??
+        owned.colorPalette;
+
   await db.invitation.update({
     where: { id: owned.id },
     data: {
       themeId: theme.id,
       packageId: validPackageId,
+      colorPalette: resolvedPalette,
     },
   });
 
@@ -236,7 +259,11 @@ export async function saveStepEventsAction(
     venueName: string;
     address: string;
     mapsUrl?: string;
-  }>
+  }>,
+  extras?: {
+    dressCode?: string;
+    liveStreamUrl?: string;
+  }
 ) {
   const user = await requireUser();
   const owned = await getOwnedInvitation(invitationId, user.id, user.role);
@@ -283,6 +310,17 @@ export async function saveStepEventsAction(
     db.event.deleteMany({ where: { invitationId: owned.id } }),
     ...(toCreate.length > 0
       ? [db.event.createMany({ data: toCreate })]
+      : []),
+    ...(extras
+      ? [
+          db.invitation.update({
+            where: { id: owned.id },
+            data: {
+              dressCode: sanitizeText(extras.dressCode ?? "", 160) || null,
+              liveStreamUrl: sanitizeUrl(extras.liveStreamUrl),
+            },
+          }),
+        ]
       : []),
   ]);
 
@@ -337,7 +375,11 @@ export async function saveStepGalleryAction(
 
 export async function saveStepLoveStoryAction(
   invitationId: string,
-  stories: Array<{ title: string; date: string; body: string }>
+  stories: Array<{ title: string; date: string; body: string }>,
+  gameConfig?: {
+    enableGame: boolean;
+    quizQuestions: QuizQuestionItem[];
+  }
 ) {
   const user = await requireUser();
   const owned = await getOwnedInvitation(invitationId, user.id, user.role);
@@ -374,10 +416,34 @@ export async function saveStepLoveStoryAction(
     });
   }
 
+  const cleanQuiz = (gameConfig?.quizQuestions ?? [])
+    .filter((q) => q.question.trim())
+    .slice(0, 6)
+    .map((q) => ({
+      question: sanitizeText(q.question, 160),
+      options: [
+        sanitizeText(q.options[0] || "Pilihan A", 90),
+        sanitizeText(q.options[1] || "Pilihan B", 90),
+        sanitizeText(q.options[2] || "Pilihan C", 90),
+      ] as [string, string, string],
+      answerIndex: Math.max(0, Math.min(2, Number(q.answerIndex) || 0)),
+    }));
+
   await db.$transaction([
     db.loveStory.deleteMany({ where: { invitationId: owned.id } }),
     ...(cleanStories.length > 0
       ? [db.loveStory.createMany({ data: cleanStories })]
+      : []),
+    ...(gameConfig
+      ? [
+          db.invitation.update({
+            where: { id: owned.id },
+            data: {
+              enableGame: Boolean(gameConfig.enableGame),
+              quizQuestions: JSON.parse(JSON.stringify(cleanQuiz)),
+            },
+          }),
+        ]
       : []),
   ]);
 

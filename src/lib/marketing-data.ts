@@ -21,10 +21,22 @@ export const HOW_IT_WORKS_STEPS = [
 
 export const HIGHLIGHT_FEATURES = [
   {
-    key: "rsvp",
-    title: "Konfirmasi Kehadiran (RSVP)",
+    key: "game",
+    title: "Mini-Game & Kuis Mempelai",
     description:
-      "Pantau jumlah tamu yang berencana hadir secara akurat untuk membantu persiapan katering dan kursi acara.",
+      "Seru-seruan bersama tamu lewat Kuis Kenal Mempelai dan game Tangkap Buket Bunga lengkap dengan Papan Skor langsung.",
+  },
+  {
+    key: "palette",
+    title: "10+ Pilihan Warna Cerah",
+    description:
+      "Bebas ganti warna undangan mulai dari Rose Blush, Dusty Blue, Terracotta, Maroon, Lilac, Emerald, hingga Klasik Emas.",
+  },
+  {
+    key: "rsvp",
+    title: "RSVP & Simpan Kalender",
+    description:
+      "Pantau jumlah tamu yang hadir secara akurat disertai tombol simpan pengingat acara ke Google Calendar.",
   },
   {
     key: "wishes",
@@ -40,9 +52,9 @@ export const HIGHLIGHT_FEATURES = [
   },
   {
     key: "countdown",
-    title: "Hitung Mundur Acara",
+    title: "Countdown & Live Stream",
     description:
-      "Pengingat waktu menuju hari pernikahan secara langsung agar keluarga dan sahabat tidak melewatkan momen penting.",
+      "Hitung mundur hari acara secara langsung dilengkapi info dresscode tamu dan tautan siaran langsung.",
   },
   {
     key: "music",

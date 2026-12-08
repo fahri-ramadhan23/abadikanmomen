@@ -53,7 +53,7 @@ export function AdminOrdersClient({
   );
 
   const [payTarget, setPayTarget] = React.useState<AdminOrderRow | null>(null);
-  const [paymentMethod, setPaymentMethod] = React.useState("Transfer BCA");
+  const [paymentMethod, setPaymentMethod] = React.useState("Transfer SeaBank");
   const [note, setNote] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
 
@@ -231,7 +231,7 @@ export function AdminOrdersClient({
                       size="sm"
                       onClick={() => {
                         setPayTarget(order);
-                        setPaymentMethod("Transfer BCA");
+                        setPaymentMethod("Transfer SeaBank");
                         setNote("");
                       }}
                     >

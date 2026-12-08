@@ -9,10 +9,12 @@ import { buildCsvString, parseGuestCsv } from "../src/lib/csv";
 import { checkRateLimit } from "../src/lib/rate-limit";
 import {
   DEFAULT_PACKAGES,
+  DEFAULT_PAYMENT_ACCOUNTS,
   DEFAULT_THEMES,
   buildWhatsAppUrl,
   normalizeWaPhone,
 } from "../src/lib/constants";
+import { COLOR_PALETTES, resolveColorPalette } from "../src/lib/palettes";
 import { slugFieldSchema } from "../src/lib/validations";
 import { formatRupiah, slugify } from "../src/lib/utils";
 import { buildDemoInvitationData, resolveThemeComponent } from "../src/themes";
@@ -77,16 +79,22 @@ assert.equal(checkRateLimit(rlKey, 2, 10_000).allowed, true);
 assert.equal(checkRateLimit(rlKey, 2, 10_000).allowed, true);
 assert.equal(checkRateLimit(rlKey, 2, 10_000).allowed, false);
 
-// 6. Currency, catalog defaults, and modular theme registry
+// 6. Currency, catalog defaults, payment account, palettes, and modular theme registry
 assert.ok(formatRupiah(49000).includes("49.000"));
 assert.equal(DEFAULT_PACKAGES.length, 3);
-assert.equal(DEFAULT_THEMES.length, 3);
+assert.equal(DEFAULT_THEMES.length, 6);
+assert.equal(COLOR_PALETTES.length, 10);
+assert.ok(DEFAULT_PAYMENT_ACCOUNTS.includes("SeaBank 901944928020"));
+assert.ok(DEFAULT_PAYMENT_ACCOUNTS.includes("Moh Fahri Ramadhan"));
+assert.equal(resolveColorPalette("rona-blush", "klasik-emas").id, "rona-blush");
 
 for (const theme of DEFAULT_THEMES) {
   const Component = resolveThemeComponent(theme.slug);
   assert.equal(typeof Component, "function");
   const demo = buildDemoInvitationData(theme.slug);
   assert.equal(demo.themeSlug, theme.slug);
+  assert.equal(demo.enableGame, true);
+  assert.ok(demo.quizQuestions.length >= 3);
   assert.ok(demo.events.length >= 1);
 }
 

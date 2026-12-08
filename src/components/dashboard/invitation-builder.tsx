@@ -31,6 +31,12 @@ import {
   SITE_DOMAIN,
 } from "@/lib/constants";
 import {
+  COLOR_PALETTES,
+  THEME_DEFAULT_PALETTE,
+  getDefaultQuizQuestions,
+  type QuizQuestionItem,
+} from "@/lib/palettes";
+import {
   saveStepCoupleAction,
   saveStepEventsAction,
   saveStepGalleryAction,
@@ -67,6 +73,11 @@ export interface BuilderInitialData {
   status: "DRAFT" | "MENUNGGU_PEMBAYARAN" | "AKTIF" | "KEDALUWARSA";
   themeId: string;
   packageId: string | null;
+  colorPalette: string;
+  enableGame: boolean;
+  quizQuestions: QuizQuestionItem[];
+  dressCode: string;
+  liveStreamUrl: string;
   salutation: "ISLAMI" | "UMUM" | "KRISTIANI";
   groomName: string;
   groomNick: string;
@@ -134,8 +145,11 @@ export function InvitationBuilder({
     "idle" | "saving" | "saved" | "error"
   >("saved");
 
-  // Step 1: Theme & target package
+  // Step 1: Theme, color palette & target package
   const [themeId, setThemeId] = React.useState(initialData.themeId);
+  const [colorPalette, setColorPalette] = React.useState(
+    initialData.colorPalette || "default"
+  );
   const [packageId, setPackageId] = React.useState<string>(
     initialData.packageId ?? packages[0]?.id ?? ""
   );
@@ -188,8 +202,16 @@ export function InvitationBuilder({
   const [uploadingGallery, setUploadingGallery] = React.useState(false);
   const galleryInputRef = React.useRef<HTMLInputElement>(null);
 
-  // Step 5: Love story
+  // Step 5: Love story & interactive games
   const [loveStories, setLoveStories] = React.useState(initialData.loveStories);
+  const [enableGame, setEnableGame] = React.useState(initialData.enableGame);
+  const [quizQuestions, setQuizQuestions] = React.useState<QuizQuestionItem[]>(
+    initialData.quizQuestions
+  );
+  const [dressCode, setDressCode] = React.useState(initialData.dressCode);
+  const [liveStreamUrl, setLiveStreamUrl] = React.useState(
+    initialData.liveStreamUrl
+  );
 
   // Step 6: Digital gifts
   const [giftAccounts, setGiftAccounts] = React.useState(
@@ -268,11 +290,20 @@ export function InvitationBuilder({
         let res: { ok: boolean; error?: string; slug?: string } = { ok: true };
 
         if (targetStep === 1) {
-          res = await saveStepThemeAction(initialData.id, themeId, packageId);
+          res = await saveStepThemeAction(
+            initialData.id,
+            themeId,
+            packageId,
+            colorPalette
+          );
         } else if (targetStep === 2) {
           res = await saveStepCoupleAction(initialData.id, couple);
         } else if (targetStep === 3) {
-          res = await saveStepEventsAction(initialData.id, [akad, resepsi]);
+          res = await saveStepEventsAction(
+            initialData.id,
+            [akad, resepsi],
+            { dressCode, liveStreamUrl }
+          );
         } else if (targetStep === 4) {
           res = await saveStepGalleryAction(
             initialData.id,
@@ -285,7 +316,8 @@ export function InvitationBuilder({
               title: s.title,
               date: s.date,
               body: s.body,
-            }))
+            })),
+            { enableGame, quizQuestions }
           );
         } else if (targetStep === 6) {
           res = await saveStepGiftsAction(initialData.id, giftAccounts);
@@ -325,12 +357,17 @@ export function InvitationBuilder({
     [
       initialData.id,
       themeId,
+      colorPalette,
       packageId,
       couple,
       akad,
       resepsi,
+      dressCode,
+      liveStreamUrl,
       gallery,
       loveStories,
+      enableGame,
+      quizQuestions,
       giftAccounts,
       musicUrl,
       slug,
@@ -355,12 +392,17 @@ export function InvitationBuilder({
   }, [
     step,
     themeId,
+    colorPalette,
     packageId,
     couple,
     akad,
     resepsi,
+    dressCode,
+    liveStreamUrl,
     gallery,
     loveStories,
+    enableGame,
+    quizQuestions,
     giftAccounts,
     musicUrl,
     slug,
@@ -536,7 +578,12 @@ export function InvitationBuilder({
                   <button
                     key={t.id}
                     type="button"
-                    onClick={() => setThemeId(t.id)}
+                    onClick={() => {
+                      setThemeId(t.id);
+                      setColorPalette(
+                        THEME_DEFAULT_PALETTE[t.slug] ?? "klasik-emas"
+                      );
+                    }}
                     className={cn(
                       "flex flex-col overflow-hidden rounded-2xl border text-left transition-all",
                       active
@@ -569,6 +616,54 @@ export function InvitationBuilder({
                   </button>
                 );
               })}
+            </div>
+
+            <div className="border-t border-gold/20 pt-6">
+              <h3 className="font-heading text-xl font-semibold text-charcoal">
+                Palet Warna Undangan (10 Pilihan Warna)
+              </h3>
+              <p className="mt-0.5 text-xs text-charcoal/65">
+                Sesuaikan nuansa warna latar, kartu, dan tombol pada undangan Anda.
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+                {COLOR_PALETTES.map((p) => {
+                  const active = colorPalette === p.id;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setColorPalette(p.id)}
+                      className={cn(
+                        "rounded-xl border p-3 text-left transition-all",
+                        active
+                          ? "border-gold bg-ivory ring-2 ring-gold/35"
+                          : "border-gold/20 bg-white hover:border-gold/45"
+                      )}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className="h-4 w-4 rounded-full border border-black/10"
+                          style={{ backgroundColor: p.bg }}
+                        />
+                        <span
+                          className="h-4 w-4 rounded-full border border-black/10"
+                          style={{ backgroundColor: p.surface }}
+                        />
+                        <span
+                          className="h-4 w-4 rounded-full border border-black/10"
+                          style={{ backgroundColor: p.accent }}
+                        />
+                      </div>
+                      <p className="mt-2 text-xs font-semibold text-charcoal">
+                        {p.name}
+                      </p>
+                      <p className="line-clamp-1 text-[11px] text-charcoal/60">
+                        {p.tagline}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="border-t border-gold/20 pt-6">
@@ -935,6 +1030,30 @@ export function InvitationBuilder({
                 )}
               </div>
             </div>
+
+            <div className="grid gap-4 rounded-2xl border border-gold/20 bg-ivory/70 p-5 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="dressCode">Dresscode Tamu (Opsional)</Label>
+                <Input
+                  id="dressCode"
+                  placeholder="Contoh: Batik / Busana Pastel & Putih"
+                  value={dressCode}
+                  onChange={(e) => setDressCode(e.target.value)}
+                />
+              </div>
+              <div>
+                <Label htmlFor="liveStreamUrl">
+                  Tautan Live Streaming IG / YouTube / Zoom (Opsional)
+                </Label>
+                <Input
+                  id="liveStreamUrl"
+                  type="url"
+                  placeholder="https://youtube.com/live/..."
+                  value={liveStreamUrl}
+                  onChange={(e) => setLiveStreamUrl(e.target.value)}
+                />
+              </div>
+            </div>
           </div>
         ) : null}
 
@@ -1153,6 +1272,153 @@ export function InvitationBuilder({
                 ))}
               </div>
             )}
+
+            {/* Interactive Mini-Games & Quiz Editor */}
+            <div className="mt-8 space-y-4 border-t border-gold/25 pt-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="font-heading text-2xl font-semibold text-charcoal">
+                    Mini-Game Interaktif &amp; Kuis Mempelai
+                  </h3>
+                  <p className="text-xs text-charcoal/70">
+                    Tamu dapat memainkan Kuis Kenal Mempelai dan game Tangkap
+                    Buket Bunga beserta Papan Skor di undangan Anda.
+                  </p>
+                </div>
+                <label className="inline-flex items-center gap-2 rounded-xl border border-gold/30 bg-ivory px-3.5 py-2 text-xs font-medium text-charcoal">
+                  <input
+                    type="checkbox"
+                    checked={enableGame}
+                    onChange={(e) => setEnableGame(e.target.checked)}
+                    className="h-4 w-4 accent-deep-green"
+                  />
+                  Aktifkan Game di Undangan
+                </label>
+              </div>
+
+              {enableGame ? (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={quizQuestions.length >= 6}
+                      onClick={() =>
+                        setQuizQuestions((prev) => [
+                          ...prev,
+                          {
+                            question: "",
+                            options: ["", "", ""],
+                            answerIndex: 0,
+                          },
+                        ])
+                      }
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      Tambah Pertanyaan Kuis
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() =>
+                        setQuizQuestions(
+                          getDefaultQuizQuestions(
+                            couple.groomNick || "Mempelai Pria",
+                            couple.brideNick || "Mempelai Wanita"
+                          )
+                        )
+                      }
+                    >
+                      Isi Contoh Pertanyaan
+                    </Button>
+                  </div>
+
+                  {quizQuestions.map((q, qIdx) => (
+                    <div
+                      key={qIdx}
+                      className="space-y-3 rounded-2xl border border-gold/25 bg-ivory/75 p-4"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-gold">
+                          Pertanyaan Kuis #{qIdx + 1}
+                        </span>
+                        {quizQuestions.length > 1 ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setQuizQuestions((prev) =>
+                                prev.filter((_, idx) => idx !== qIdx)
+                              )
+                            }
+                            className="text-xs text-red-700 hover:underline"
+                          >
+                            Hapus
+                          </button>
+                        ) : null}
+                      </div>
+
+                      <Input
+                        placeholder="Contoh: Di kota mana kami pertama kali bertemu?"
+                        value={q.question}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setQuizQuestions((prev) =>
+                            prev.map((item, idx) =>
+                              idx === qIdx ? { ...item, question: val } : item
+                            )
+                          );
+                        }}
+                      />
+
+                      <div className="grid gap-2.5 sm:grid-cols-3">
+                        {[0, 1, 2].map((optIdx) => (
+                          <div key={optIdx} className="space-y-1">
+                            <label className="inline-flex items-center gap-1.5 text-xs text-charcoal/75">
+                              <input
+                                type="radio"
+                                name={`quiz-ans-${qIdx}`}
+                                checked={q.answerIndex === optIdx}
+                                onChange={() =>
+                                  setQuizQuestions((prev) =>
+                                    prev.map((item, idx) =>
+                                      idx === qIdx
+                                        ? { ...item, answerIndex: optIdx }
+                                        : item
+                                    )
+                                  )
+                                }
+                                className="accent-deep-green"
+                              />
+                              Opsi {optIdx + 1}{" "}
+                              {q.answerIndex === optIdx ? "(Benar)" : ""}
+                            </label>
+                            <Input
+                              placeholder={`Pilihan jawaban ${optIdx + 1}`}
+                              value={q.options[optIdx] ?? ""}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setQuizQuestions((prev) =>
+                                  prev.map((item, idx) => {
+                                    if (idx !== qIdx) return item;
+                                    const nextOpts: [string, string, string] = [
+                                      ...item.options,
+                                    ];
+                                    nextOpts[optIdx] = val;
+                                    return { ...item, options: nextOpts };
+                                  })
+                                );
+                              }}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </div>
         ) : null}
 
@@ -1305,6 +1571,153 @@ export function InvitationBuilder({
                 ))}
               </div>
             )}
+
+            {/* Interactive Mini-Games & Quiz Editor */}
+            <div className="mt-8 space-y-4 border-t border-gold/25 pt-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="font-heading text-2xl font-semibold text-charcoal">
+                    Mini-Game Interaktif &amp; Kuis Mempelai
+                  </h3>
+                  <p className="text-xs text-charcoal/70">
+                    Tamu dapat memainkan Kuis Kenal Mempelai dan game Tangkap
+                    Buket Bunga beserta Papan Skor di undangan Anda.
+                  </p>
+                </div>
+                <label className="inline-flex items-center gap-2 rounded-xl border border-gold/30 bg-ivory px-3.5 py-2 text-xs font-medium text-charcoal">
+                  <input
+                    type="checkbox"
+                    checked={enableGame}
+                    onChange={(e) => setEnableGame(e.target.checked)}
+                    className="h-4 w-4 accent-deep-green"
+                  />
+                  Aktifkan Game di Undangan
+                </label>
+              </div>
+
+              {enableGame ? (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={quizQuestions.length >= 6}
+                      onClick={() =>
+                        setQuizQuestions((prev) => [
+                          ...prev,
+                          {
+                            question: "",
+                            options: ["", "", ""],
+                            answerIndex: 0,
+                          },
+                        ])
+                      }
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      Tambah Pertanyaan Kuis
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() =>
+                        setQuizQuestions(
+                          getDefaultQuizQuestions(
+                            couple.groomNick || "Mempelai Pria",
+                            couple.brideNick || "Mempelai Wanita"
+                          )
+                        )
+                      }
+                    >
+                      Isi Contoh Pertanyaan
+                    </Button>
+                  </div>
+
+                  {quizQuestions.map((q, qIdx) => (
+                    <div
+                      key={qIdx}
+                      className="space-y-3 rounded-2xl border border-gold/25 bg-ivory/75 p-4"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-gold">
+                          Pertanyaan Kuis #{qIdx + 1}
+                        </span>
+                        {quizQuestions.length > 1 ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setQuizQuestions((prev) =>
+                                prev.filter((_, idx) => idx !== qIdx)
+                              )
+                            }
+                            className="text-xs text-red-700 hover:underline"
+                          >
+                            Hapus
+                          </button>
+                        ) : null}
+                      </div>
+
+                      <Input
+                        placeholder="Contoh: Di kota mana kami pertama kali bertemu?"
+                        value={q.question}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setQuizQuestions((prev) =>
+                            prev.map((item, idx) =>
+                              idx === qIdx ? { ...item, question: val } : item
+                            )
+                          );
+                        }}
+                      />
+
+                      <div className="grid gap-2.5 sm:grid-cols-3">
+                        {[0, 1, 2].map((optIdx) => (
+                          <div key={optIdx} className="space-y-1">
+                            <label className="inline-flex items-center gap-1.5 text-xs text-charcoal/75">
+                              <input
+                                type="radio"
+                                name={`quiz-ans-${qIdx}`}
+                                checked={q.answerIndex === optIdx}
+                                onChange={() =>
+                                  setQuizQuestions((prev) =>
+                                    prev.map((item, idx) =>
+                                      idx === qIdx
+                                        ? { ...item, answerIndex: optIdx }
+                                        : item
+                                    )
+                                  )
+                                }
+                                className="accent-deep-green"
+                              />
+                              Opsi {optIdx + 1}{" "}
+                              {q.answerIndex === optIdx ? "(Benar)" : ""}
+                            </label>
+                            <Input
+                              placeholder={`Pilihan jawaban ${optIdx + 1}`}
+                              value={q.options[optIdx] ?? ""}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setQuizQuestions((prev) =>
+                                  prev.map((item, idx) => {
+                                    if (idx !== qIdx) return item;
+                                    const nextOpts: [string, string, string] = [
+                                      ...item.options,
+                                    ];
+                                    nextOpts[optIdx] = val;
+                                    return { ...item, options: nextOpts };
+                                  })
+                                );
+                              }}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           </div>
         ) : null}
 

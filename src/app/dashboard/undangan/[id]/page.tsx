@@ -7,6 +7,10 @@ import {
   InvitationBuilder,
   type BuilderInitialData,
 } from "@/components/dashboard/invitation-builder";
+import {
+  getDefaultQuizQuestions,
+  type QuizQuestionItem,
+} from "@/lib/palettes";
 
 export const metadata: Metadata = {
   title: "Edit Undangan",
@@ -50,12 +54,27 @@ export default async function EditUndanganPage({
     notFound();
   }
 
+  const rawQuiz = Array.isArray(invitation.quizQuestions)
+    ? (invitation.quizQuestions as unknown as QuizQuestionItem[])
+    : [];
+
   const initialData: BuilderInitialData = {
     id: invitation.id,
     slug: invitation.slug,
     status: invitation.status,
     themeId: invitation.themeId,
     packageId: invitation.packageId,
+    colorPalette: invitation.colorPalette || "default",
+    enableGame: invitation.enableGame,
+    quizQuestions:
+      rawQuiz.length > 0
+        ? rawQuiz
+        : getDefaultQuizQuestions(
+            invitation.groomNick || "Mempelai Pria",
+            invitation.brideNick || "Mempelai Wanita"
+          ),
+    dressCode: invitation.dressCode ?? "",
+    liveStreamUrl: invitation.liveStreamUrl ?? "",
     salutation: invitation.salutation,
     groomName: invitation.groomName,
     groomNick: invitation.groomNick,

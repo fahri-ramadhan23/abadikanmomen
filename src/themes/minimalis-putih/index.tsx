@@ -13,6 +13,12 @@ import {
 import { GalleryWithLightbox } from "@/themes/shared/gallery-lightbox";
 import { GiftCards } from "@/themes/shared/gift-cards";
 import { RsvpAndWishesSection } from "@/themes/shared/rsvp-wishes";
+import { WeddingGamesSection } from "@/themes/shared/wedding-games";
+import {
+  AddToCalendarLink,
+  DressCodeAndStreamSection,
+} from "@/themes/shared/event-extras";
+import { resolveColorPalette } from "@/lib/palettes";
 import { formatIndonesianDate } from "@/lib/utils";
 import { SITE_NAME } from "@/lib/constants";
 
@@ -33,13 +39,25 @@ export function MinimalisPutihTheme({
   isPreviewWatermark,
   isDemo,
 }: ThemeComponentProps) {
+  const palette = resolveColorPalette(
+    invitation.colorPalette,
+    invitation.themeSlug
+  );
+  const coupleShort =
+    invitation.groomNick && invitation.brideNick
+      ? `${invitation.groomNick} & ${invitation.brideNick}`
+      : `${invitation.groomName} & ${invitation.brideName}`;
+
   const { audioRef, isOpened, isMuted, openInvitation, toggleMute } =
     useInvitationAudio(invitation.musicUrl);
 
   const primaryEvent = invitation.events[0];
 
   return (
-    <div className="min-h-screen bg-white text-charcoal">
+    <div
+      style={{ backgroundColor: palette.bg, color: palette.text }}
+      className="min-h-screen transition-colors duration-300"
+    >
       <AudioAndWatermarkOverlay
         musicUrl={invitation.musicUrl}
         audioRef={audioRef}
@@ -207,20 +225,35 @@ export function MinimalisPutihTheme({
                 <p className="mt-5 font-medium text-charcoal">{ev.venueName}</p>
                 <p className="mt-1 text-sm text-charcoal/65">{ev.address}</p>
 
-                {ev.mapsUrl ? (
-                  <a
-                    href={ev.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-1.5 border-b border-charcoal pb-0.5 text-xs font-medium uppercase tracking-widest text-charcoal hover:opacity-70"
-                  >
-                    Lihat Peta Lokasi
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                ) : null}
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {ev.mapsUrl ? (
+                    <a
+                      href={ev.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 border-b border-charcoal pb-0.5 text-xs font-medium uppercase tracking-widest text-charcoal hover:opacity-70"
+                    >
+                      Lihat Peta Lokasi
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ) : null}
+                  <AddToCalendarLink
+                    title={`Pernikahan ${coupleShort} (${ev.type})`}
+                    dateIso={ev.date}
+                    venueName={ev.venueName}
+                    address={ev.address}
+                    palette={palette}
+                  />
+                </div>
               </div>
             ))}
           </div>
+
+          <DressCodeAndStreamSection
+            dressCode={invitation.dressCode}
+            liveStreamUrl={invitation.liveStreamUrl}
+            palette={palette}
+          />
         </Reveal>
 
         {/* Gallery */}
@@ -257,6 +290,21 @@ export function MinimalisPutihTheme({
                 </div>
               ))}
             </div>
+          </Reveal>
+        ) : null}
+
+        {/* Interactive Games */}
+        {invitation.enableGame ? (
+          <Reveal className="border-b border-charcoal/15 py-16">
+            <WeddingGamesSection
+              invitationId={invitation.id}
+              coupleShort={coupleShort}
+              defaultGuestName={guestName}
+              questions={invitation.quizQuestions}
+              initialScores={invitation.gameScores}
+              palette={palette}
+              isDemo={isDemo}
+            />
           </Reveal>
         ) : null}
 

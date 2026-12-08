@@ -1,6 +1,7 @@
 import { db } from "@/server/db";
 import {
   DEFAULT_PACKAGES,
+  DEFAULT_PAYMENT_ACCOUNTS,
   DEFAULT_THEMES,
   DEFAULT_WA_NUMBER,
   SITE_NAME,
@@ -39,7 +40,7 @@ export async function getPublicSiteConfig(): Promise<PublicSiteConfig> {
     return {
       brandName: SITE_NAME,
       waNumber: DEFAULT_WA_NUMBER,
-      paymentAccounts: "BCA 7410-8829-10 a.n. Abadikan Momen Digital",
+      paymentAccounts: DEFAULT_PAYMENT_ACCOUNTS,
     };
   }
   try {
@@ -49,14 +50,13 @@ export async function getPublicSiteConfig(): Promise<PublicSiteConfig> {
       brandName: map.get("brandName") || SITE_NAME,
       waNumber: map.get("waNumber") || DEFAULT_WA_NUMBER,
       paymentAccounts:
-        map.get("paymentAccounts") ||
-        "BCA 7410-8829-10 a.n. Abadikan Momen Digital",
+        map.get("paymentAccounts") || DEFAULT_PAYMENT_ACCOUNTS,
     };
   } catch {
     return {
       brandName: SITE_NAME,
       waNumber: DEFAULT_WA_NUMBER,
-      paymentAccounts: "BCA 7410-8829-10 a.n. Abadikan Momen Digital",
+      paymentAccounts: DEFAULT_PAYMENT_ACCOUNTS,
     };
   }
 }

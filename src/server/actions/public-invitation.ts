@@ -128,3 +128,66 @@ export async function submitPublicWishAction(rawInput: {
     },
   };
 }
+
+export async function submitGameScoreAction(rawInput: {
+  invitationId: string;
+  guestName: string;
+  gameType: "QUIZ" | "BOUQUET";
+  score: number;
+}) {
+  const cleanName = sanitizeText(rawInput.guestName ?? "", 80);
+  if (cleanName.length < 2) {
+    return { ok: false, error: "Tuliskan nama Anda minimal 2 karakter." };
+  }
+
+  const gameType = rawInput.gameType === "BOUQUET" ? "BOUQUET" : "QUIZ";
+  const clampedScore = Math.max(
+    0,
+    Math.min(500, Math.round(Number(rawInput.score) || 0))
+  );
+
+  const hdrs = await headers();
+  const ip = extractClientIp(hdrs);
+  const limit = checkRateLimit(
+    `game:${ip}:${rawInput.invitationId}`,
+    12,
+    15 * 60 * 1000
+  );
+  if (!limit.allowed) {
+    return {
+      ok: false,
+      error: "Skor baru saja dikirim. Tunggu sebentar sebelum kirim ulang.",
+    };
+  }
+
+  const inv = await db.invitation.findUnique({
+    where: { id: rawInput.invitationId },
+    select: { id: true, slug: true, status: true, enableGame: true },
+  });
+
+  if (!inv || !inv.enableGame || inv.status === "KEDALUWARSA") {
+    return { ok: false, error: "Permainan tidak aktif pada undangan ini." };
+  }
+
+  const saved = await db.gameScore.create({
+    data: {
+      invitationId: inv.id,
+      guestName: cleanName,
+      gameType,
+      score: clampedScore,
+    },
+  });
+
+  revalidatePath(`/${inv.slug}`);
+
+  return {
+    ok: true,
+    entry: {
+      id: saved.id,
+      guestName: saved.guestName,
+      gameType: gameType as "QUIZ" | "BOUQUET",
+      score: saved.score,
+      createdAt: saved.createdAt.toISOString(),
+    },
+  };
+}

@@ -6,6 +6,8 @@ export const SITE_TAGLINE =
 export const DEFAULT_WA_NUMBER =
   process.env.NEXT_PUBLIC_WA_NUMBER || "6282244064855";
 export const DEFAULT_WA_DISPLAY = "0822-4406-4855";
+export const DEFAULT_PAYMENT_ACCOUNTS =
+  "SeaBank 901944928020 a.n. Moh Fahri Ramadhan";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://abadikanmomen.id";
@@ -114,10 +116,10 @@ export const DEFAULT_PACKAGES: SeedPackageItem[] = [
     durationMonths: 3,
     maxPhotos: 6,
     features: [
-      "1 tema pilihan",
+      "1 tema pilihan & 10 palet warna",
       "Masa aktif 3 bulan",
       "Galeri hingga 6 foto",
-      "Konfirmasi kehadiran (RSVP)",
+      "Konfirmasi kehadiran (RSVP) & Kalender",
       "Hitung mundur hari acara",
       "Integrasi lokasi Google Maps",
       "Link personal tamu tanpa batas",
@@ -140,10 +142,10 @@ export const DEFAULT_PACKAGES: SeedPackageItem[] = [
     durationMonths: 6,
     maxPhotos: 12,
     features: [
-      "Masa aktif 6 bulan",
+      "Masa aktif 6 bulan & 10 palet warna",
       "Galeri hingga 12 foto",
-      "Musik latar romantis",
-      "Buku ucapan & doa tamu",
+      "Mini-game Kuis & Tangkap Bunga + Skor",
+      "Musik latar, Buku ucapan & Live Stream",
       "Amplop digital & kode QR",
       "Kisah perjalanan cinta (Love Story)",
       "Tanpa watermark pratinjau/footer",
@@ -185,8 +187,16 @@ export const DEFAULT_PACKAGES: SeedPackageItem[] = [
   },
 ];
 
+export type KnownThemeSlug =
+  | "klasik-emas"
+  | "rona-blush"
+  | "biru-samudra"
+  | "terracotta-senja"
+  | "rustic-sage"
+  | "minimalis-putih";
+
 export interface SeedThemeItem {
-  slug: "klasik-emas" | "minimalis-putih" | "rustic-sage";
+  slug: KnownThemeSlug;
   name: string;
   description: string;
   previewImage: string;
@@ -207,14 +217,34 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     sortOrder: 1,
   },
   {
-    slug: "minimalis-putih",
-    name: "Minimalis Putih",
+    slug: "rona-blush",
+    name: "Rona Blush",
     description:
-      "Ruang putih bersih bergaya editorial modern dengan proporsi tipografi tegas dan lapang.",
-    previewImage: "/images/themes/minimalis-putih.svg",
-    accentColor: "#24211E",
+      "Rona merah muda lembut dan dusty rose romantis dengan bingkai lengkung manis yang hangat.",
+    previewImage: "/images/themes/rona-blush.svg",
+    accentColor: "#C95B78",
     isPremium: false,
     sortOrder: 2,
+  },
+  {
+    slug: "biru-samudra",
+    name: "Biru Samudra",
+    description:
+      "Palet dusty blue cerah dan biru royal bersih untuk resepsi modern yang sejuk serta berkelas.",
+    previewImage: "/images/themes/biru-samudra.svg",
+    accentColor: "#3B73A8",
+    isPremium: false,
+    sortOrder: 3,
+  },
+  {
+    slug: "terracotta-senja",
+    name: "Terracotta Senja",
+    description:
+      "Sentuhan koral senja, krem peach, dan ornamen hangat yang hidup serta penuh karakter.",
+    previewImage: "/images/themes/terracotta-senja.svg",
+    accentColor: "#C85D3B",
+    isPremium: true,
+    sortOrder: 4,
   },
   {
     slug: "rustic-sage",
@@ -224,7 +254,17 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/rustic-sage.svg",
     accentColor: "#4F6658",
     isPremium: true,
-    sortOrder: 3,
+    sortOrder: 5,
+  },
+  {
+    slug: "minimalis-putih",
+    name: "Minimalis Putih",
+    description:
+      "Ruang putih bersih bergaya editorial modern dengan proporsi tipografi tegas dan lapang.",
+    previewImage: "/images/themes/minimalis-putih.svg",
+    accentColor: "#24211E",
+    isPremium: false,
+    sortOrder: 6,
   },
 ];
 

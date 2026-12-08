@@ -2,12 +2,15 @@ import Link from "next/link";
 import {
   CalendarCheck,
   Clock,
+  Gamepad2,
   Link2,
   MapPin,
   MessageSquareHeart,
   Music,
+  Palette,
   Wallet,
 } from "lucide-react";
+import { COLOR_PALETTES } from "@/lib/palettes";
 import {
   getPublicPackages,
   getPublicSiteConfig,
@@ -35,6 +38,8 @@ import { PackageCard } from "@/components/marketing/package-card";
 export const dynamic = "force-dynamic";
 
 const FEATURE_ICONS = {
+  game: Gamepad2,
+  palette: Palette,
   rsvp: CalendarCheck,
   wishes: MessageSquareHeart,
   gift: Wallet,
@@ -204,6 +209,26 @@ export default async function LandingPage() {
             </Button>
           </div>
 
+          <div className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-gold/25 bg-white/80 p-3.5">
+            <span className="mr-1 text-xs font-medium text-charcoal/70">
+              Coba 10 Palet Warna:
+            </span>
+            {COLOR_PALETTES.map((p) => (
+              <Link
+                key={p.id}
+                href={`/demo/rona-blush?warna=${p.id}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/10 bg-ivory/80 px-2.5 py-1 text-xs font-medium text-charcoal transition-transform hover:-translate-y-0.5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-3 w-3 rounded-full"
+                  style={{ backgroundColor: p.accent }}
+                />
+                {p.name}
+              </Link>
+            ))}
+          </div>
+
           <div className="mt-10">
             {themes.length === 0 ? (
               <EmptyState
@@ -211,8 +236,8 @@ export default async function LandingPage() {
                 description="Silakan hubungi kami melalui WhatsApp untuk melihat contoh desain terbaru."
               />
             ) : (
-              <div className="grid gap-8 md:grid-cols-3">
-                {themes.slice(0, 3).map((theme) => (
+              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                {themes.slice(0, 6).map((theme) => (
                   <ThemeCard
                     key={theme.id}
                     theme={theme}

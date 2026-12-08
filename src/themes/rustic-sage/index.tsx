@@ -13,6 +13,12 @@ import {
 import { GalleryWithLightbox } from "@/themes/shared/gallery-lightbox";
 import { GiftCards } from "@/themes/shared/gift-cards";
 import { RsvpAndWishesSection } from "@/themes/shared/rsvp-wishes";
+import { WeddingGamesSection } from "@/themes/shared/wedding-games";
+import {
+  AddToCalendarLink,
+  DressCodeAndStreamSection,
+} from "@/themes/shared/event-extras";
+import { resolveColorPalette } from "@/lib/palettes";
 import { formatIndonesianDate } from "@/lib/utils";
 import { SITE_NAME } from "@/lib/constants";
 
@@ -58,6 +64,10 @@ export function RusticSageTheme({
   isPreviewWatermark,
   isDemo,
 }: ThemeComponentProps) {
+  const palette = resolveColorPalette(
+    invitation.colorPalette,
+    invitation.themeSlug
+  );
   const { audioRef, isOpened, isMuted, openInvitation, toggleMute } =
     useInvitationAudio(invitation.musicUrl);
 
@@ -69,7 +79,10 @@ export function RusticSageTheme({
   const primaryEvent = invitation.events[0];
 
   return (
-    <div className="min-h-screen bg-[#E9EFE8] text-[#28362D]">
+    <div
+      style={{ backgroundColor: palette.bg, color: palette.text }}
+      className="min-h-screen transition-colors duration-300"
+    >
       <AudioAndWatermarkOverlay
         musicUrl={invitation.musicUrl}
         audioRef={audioRef}
@@ -231,22 +244,35 @@ export function RusticSageTheme({
                   </p>
                 </div>
 
-                {ev.mapsUrl ? (
-                  <div className="mt-6">
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                  {ev.mapsUrl ? (
                     <a
                       href={ev.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#384B3F] px-5 text-xs font-medium text-[#FAF8F2] hover:bg-[#2F3E36]"
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#384B3F] px-4 text-xs font-medium text-[#FAF8F2] hover:bg-[#2F3E36]"
                     >
                       <MapPin className="h-3.5 w-3.5" />
-                      Petunjuk Arah Google Maps
+                      Google Maps
                     </a>
-                  </div>
-                ) : null}
+                  ) : null}
+                  <AddToCalendarLink
+                    title={`Pernikahan ${coupleShort} (${ev.type})`}
+                    dateIso={ev.date}
+                    venueName={ev.venueName}
+                    address={ev.address}
+                    palette={palette}
+                  />
+                </div>
               </div>
             ))}
           </div>
+
+          <DressCodeAndStreamSection
+            dressCode={invitation.dressCode}
+            liveStreamUrl={invitation.liveStreamUrl}
+            palette={palette}
+          />
         </Reveal>
 
         {/* Gallery */}
@@ -298,6 +324,21 @@ export function RusticSageTheme({
                 </div>
               ))}
             </div>
+          </Reveal>
+        ) : null}
+
+        {/* Interactive Games */}
+        {invitation.enableGame ? (
+          <Reveal>
+            <WeddingGamesSection
+              invitationId={invitation.id}
+              coupleShort={coupleShort}
+              defaultGuestName={guestName}
+              questions={invitation.quizQuestions}
+              initialScores={invitation.gameScores}
+              palette={palette}
+              isDemo={isDemo}
+            />
           </Reveal>
         ) : null}
 

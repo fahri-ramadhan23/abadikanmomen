@@ -1,7 +1,18 @@
+import type { QuizQuestionItem } from "@/lib/palettes";
+
+export interface GameScoreView {
+  id: string;
+  guestName: string;
+  gameType: "QUIZ" | "BOUQUET";
+  score: number;
+  createdAt: string;
+}
+
 export interface InvitationViewData {
   id: string;
   slug: string;
   themeSlug: string;
+  colorPalette: string;
   salutation: "ISLAMI" | "UMUM" | "KRISTIANI";
   salutationGreeting: string;
   groomName: string;
@@ -17,6 +28,10 @@ export interface InvitationViewData {
   openingText: string;
   closingText: string;
   musicUrl: string | null;
+  enableGame: boolean;
+  quizQuestions: QuizQuestionItem[];
+  dressCode: string | null;
+  liveStreamUrl: string | null;
   removeWatermark: boolean;
   events: Array<{
     id: string;
@@ -47,6 +62,7 @@ export interface InvitationViewData {
     accountNumber: string;
     qrUrl: string | null;
   }>;
+  gameScores: GameScoreView[];
   wishes: Array<{
     id: string;
     name: string;

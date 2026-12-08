@@ -2,11 +2,13 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import {
   DEFAULT_PACKAGES,
+  DEFAULT_PAYMENT_ACCOUNTS,
   DEFAULT_THEMES,
   DEFAULT_WA_NUMBER,
   SALUTATION_PRESETS,
   SITE_NAME,
 } from "../src/lib/constants";
+import { getDefaultQuizQuestions } from "../src/lib/palettes";
 
 const prisma = new PrismaClient();
 
@@ -32,7 +34,7 @@ async function main() {
       isActive: true,
     },
     create: {
-      name: "Administrator Abadikan Momen",
+      name: "Moh Fahri Ramadhan",
       email: adminEmail,
       passwordHash: adminPasswordHash,
       role: "ADMIN",
@@ -90,8 +92,7 @@ async function main() {
   const defaultSettings: Record<string, string> = {
     brandName: SITE_NAME,
     waNumber: DEFAULT_WA_NUMBER,
-    paymentAccounts:
-      "BCA 7410-8829-10 a.n. Abadikan Momen Digital | Mandiri 137-00-2194810-4 a.n. Abadikan Momen Digital",
+    paymentAccounts: DEFAULT_PAYMENT_ACCOUNTS,
   };
 
   for (const [key, value] of Object.entries(defaultSettings)) {
@@ -102,8 +103,11 @@ async function main() {
     });
   }
 
-  const classicTheme = await prisma.theme.findUniqueOrThrow({
-    where: { slug: "klasik-emas" },
+  const blushTheme = await prisma.theme.findUniqueOrThrow({
+    where: { slug: "rona-blush" },
+  });
+  const blueTheme = await prisma.theme.findUniqueOrThrow({
+    where: { slug: "biru-samudra" },
   });
   const exclusivePkg = await prisma.package.findUniqueOrThrow({
     where: { slug: "exclusive" },
@@ -120,25 +124,36 @@ async function main() {
   const existingDemo = await prisma.invitation.findUnique({
     where: { slug: demoSlug },
   });
+  const demoQuiz = JSON.parse(
+    JSON.stringify(getDefaultQuizQuestions("Aras", "Nadia"))
+  );
 
   if (!existingDemo) {
     await prisma.invitation.create({
       data: {
         userId: admin.id,
-        themeId: classicTheme.id,
+        themeId: blushTheme.id,
         packageId: exclusivePkg.id,
         slug: demoSlug,
         status: "AKTIF",
+        colorPalette: "rona-blush",
+        enableGame: true,
+        quizQuestions: demoQuiz,
+        dressCode: "Busana Formal / Batik Bernuansa Pastel & Rose",
+        liveStreamUrl: "https://youtube.com",
         salutation: "ISLAMI",
         groomName: "Aras Pramudya, S.Ars.",
         groomNick: "Aras",
-        groomParents: "Putra pertama Bapak H. Hendra Pramudya & Ibu Hj. Ratna Wulan",
+        groomParents:
+          "Putra pertama Bapak H. Hendra Pramudya & Ibu Hj. Ratna Wulan",
         groomBio: "Arsitek pencinta kopi pagi dan sketsa bangunan klasik.",
         groomPhoto: "/images/demo/groom.svg",
         brideName: "Nadia Kusumawardhani, M.Psi.",
         brideNick: "Nadia",
-        brideParents: "Putri kedua Bapak Ir. Bambang Kusuma & Ibu Dra. Sri Handayani",
-        brideBio: "Psikolog yang gemar merangkai bunga kering dan membaca sastra.",
+        brideParents:
+          "Putri kedua Bapak Ir. Bambang Kusuma & Ibu Dra. Sri Handayani",
+        brideBio:
+          "Psikolog yang gemar merangkai bunga kering dan membaca sastra.",
         bridePhoto: "/images/demo/bride.svg",
         openingText: SALUTATION_PRESETS.ISLAMI.openings[0],
         closingText: SALUTATION_PRESETS.ISLAMI.closings[0],
@@ -152,7 +167,8 @@ async function main() {
               startTime: "08.00 WIB",
               endTime: "10.00 WIB",
               venueName: "Pendopo Agung Ambarrukmo",
-              address: "Jl. Laksda Adisucipto No. 81, Caturtunggal, Sleman, DI Yogyakarta",
+              address:
+                "Jl. Laksda Adisucipto No. 81, Caturtunggal, Sleman, DI Yogyakarta",
               mapsUrl: "https://maps.google.com/?q=Pendopo+Ambarrukmo+Yogyakarta",
             },
             {
@@ -161,7 +177,8 @@ async function main() {
               startTime: "11.30 WIB",
               endTime: "14.00 WIB",
               venueName: "Balai Kasultanan Ambarrukmo",
-              address: "Jl. Laksda Adisucipto No. 81, Caturtunggal, Sleman, DI Yogyakarta",
+              address:
+                "Jl. Laksda Adisucipto No. 81, Caturtunggal, Sleman, DI Yogyakarta",
               mapsUrl: "https://maps.google.com/?q=Royal+Ambarrukmo+Yogyakarta",
             },
           ],
@@ -179,19 +196,19 @@ async function main() {
             {
               title: "Pertemuan Pertama",
               date: "September 2022",
-              body: "Berawal dari diskusi pameran ruang publik di Yogyakarta, percakapan singkat tentang buku favorit berlanjut menjadi persahabatan hangat.",
+              body: "Berawal dari diskusi pameran ruang publik di Yogyakarta, percakapan singkat berlanjut menjadi persahabatan hangat.",
               order: 0,
             },
             {
               title: "Mengenal Keluarga",
               date: "Mei 2024",
-              body: "Setelah dua tahun saling mendukung dalam suka dan duka, kami meyakini langkah untuk mempertemukan kedua keluarga.",
+              body: "Setelah dua tahun saling mendukung dalam suka dan duka, kami meyakini langkah mempertemukan kedua keluarga.",
               order: 1,
             },
             {
               title: "Khitbah & Lamaran",
               date: "Januari 2026",
-              body: "Di hadapan kedua orang tua dan kerabat terdekat, janji keseriusan terucap sebagai awal menuju ikatan pernikahan.",
+              body: "Di hadapan kedua orang tua dan kerabat terdekat, janji keseriusan terucap menuju ikatan pernikahan.",
               order: 2,
             },
           ],
@@ -200,16 +217,16 @@ async function main() {
           create: [
             {
               type: "BANK",
-              provider: "Bank Central Asia (BCA)",
-              accountName: "Aras Pramudya",
-              accountNumber: "8420917362",
+              provider: "SeaBank",
+              accountName: "Moh Fahri Ramadhan",
+              accountNumber: "901944928020",
             },
-            {
-              type: "BANK",
-              provider: "Bank Mandiri",
-              accountName: "Nadia Kusumawardhani",
-              accountNumber: "1370028491025",
-            },
+          ],
+        },
+        gameScores: {
+          create: [
+            { guestName: "Dinda Saraswati", gameType: "BOUQUET", score: 145 },
+            { guestName: "Raka Mahardika", gameType: "QUIZ", score: 100 },
           ],
         },
         rsvps: {
@@ -229,6 +246,161 @@ async function main() {
               name: "Dinda Saraswati",
               message:
                 "Turut berbahagia untuk kalian berdua. Lancar hingga hari acara dan langgeng selamanya.",
+            },
+          ],
+        },
+      },
+    });
+  } else {
+    await prisma.invitation.update({
+      where: { id: existingDemo.id },
+      data: {
+        themeId: blushTheme.id,
+        colorPalette: "rona-blush",
+        enableGame: true,
+        quizQuestions: demoQuiz,
+        dressCode: "Busana Formal / Batik Bernuansa Pastel & Rose",
+        liveStreamUrl: "https://youtube.com",
+      },
+    });
+    await prisma.giftAccount.deleteMany({
+      where: { invitationId: existingDemo.id },
+    });
+    await prisma.giftAccount.create({
+      data: {
+        invitationId: existingDemo.id,
+        type: "BANK",
+        provider: "SeaBank",
+        accountName: "Moh Fahri Ramadhan",
+        accountNumber: "901944928020",
+      },
+    });
+    const scoreCount = await prisma.gameScore.count({
+      where: { invitationId: existingDemo.id },
+    });
+    if (scoreCount === 0) {
+      await prisma.gameScore.createMany({
+        data: [
+          {
+            invitationId: existingDemo.id,
+            guestName: "Dinda Saraswati",
+            gameType: "BOUQUET",
+            score: 145,
+          },
+          {
+            invitationId: existingDemo.id,
+            guestName: "Raka Mahardika",
+            gameType: "QUIZ",
+            score: 100,
+          },
+        ],
+      });
+    }
+  }
+
+  const secondSlug = "reza-dan-nadira";
+  const existingSecond = await prisma.invitation.findUnique({
+    where: { slug: secondSlug },
+  });
+
+  if (!existingSecond) {
+    await prisma.invitation.create({
+      data: {
+        userId: admin.id,
+        themeId: blueTheme.id,
+        packageId: exclusivePkg.id,
+        slug: secondSlug,
+        status: "AKTIF",
+        colorPalette: "biru-samudra",
+        enableGame: true,
+        quizQuestions: JSON.parse(
+          JSON.stringify(getDefaultQuizQuestions("Reza", "Nadira"))
+        ),
+        dressCode: "Smart Casual Bernuansa Biru Muda / Putih",
+        liveStreamUrl: "https://youtube.com",
+        salutation: "ISLAMI",
+        groomName: "Reza Mahendra, S.T.",
+        groomNick: "Reza",
+        groomParents: "Putra Bapak H. Surya Mahendra & Ibu Hj. Lestari",
+        groomBio: "Insinyur perangkat lunak yang gemar fotografi lanskap.",
+        groomPhoto: "/images/demo/groom.svg",
+        brideName: "Nadira Putri Aulia, S.Ked.",
+        brideNick: "Nadira",
+        brideParents: "Putri Bapak dr. Ahmad Aulia & Ibu Hj. Sofia",
+        brideBio: "Dokter muda pencinta musik akustik dan teh melati.",
+        bridePhoto: "/images/demo/bride.svg",
+        openingText: SALUTATION_PRESETS.ISLAMI.openings[0],
+        closingText: SALUTATION_PRESETS.ISLAMI.closings[0],
+        musicUrl: "/audio/senja-temaram.wav",
+        expiresAt: expiryDate,
+        events: {
+          create: [
+            {
+              type: "AKAD",
+              date: weddingDate,
+              startTime: "08.00 WIB",
+              endTime: "10.00 WIB",
+              venueName: "Masjid Raya Al-Jabbar",
+              address: "Jl. Cimincrang No. 14, Gedebage, Kota Bandung",
+              mapsUrl: "https://maps.google.com/?q=Masjid+Raya+Al+Jabbar+Bandung",
+            },
+            {
+              type: "RESEPSI",
+              date: weddingDate,
+              startTime: "11.30 WIB",
+              endTime: "14.30 WIB",
+              venueName: "Pine Hill Cibodas",
+              address: "Jl. Maribaya Timur, Lembang, Bandung Barat",
+              mapsUrl: "https://maps.google.com/?q=Pine+Hill+Cibodas+Bandung",
+            },
+          ],
+        },
+        gallery: {
+          create: [
+            { url: "/images/demo/gallery-1.svg", caption: "Pagi di Lembang", order: 0 },
+            { url: "/images/demo/gallery-2.svg", caption: "Cerita Bersama", order: 1 },
+            { url: "/images/demo/gallery-3.svg", caption: "Momen Pertunangan", order: 2 },
+            { url: "/images/demo/gallery-4.svg", caption: "Menuju Pelaminan", order: 3 },
+          ],
+        },
+        loveStories: {
+          create: [
+            {
+              title: "Awal Perkenalan",
+              date: "Maret 2023",
+              body: "Bertemu dalam kegiatan bakti sosial kesehatan di Jawa Barat dan mulai bertukar cerita.",
+              order: 0,
+            },
+            {
+              title: "Lamaran Keluarga",
+              date: "Februari 2026",
+              body: "Kedua keluarga berkumpul di Bandung untuk mengikat janji menuju hari pernikahan.",
+              order: 1,
+            },
+          ],
+        },
+        giftAccounts: {
+          create: [
+            {
+              type: "BANK",
+              provider: "SeaBank",
+              accountName: "Moh Fahri Ramadhan",
+              accountNumber: "901944928020",
+            },
+          ],
+        },
+        gameScores: {
+          create: [
+            { guestName: "Fajar Nugraha", gameType: "BOUQUET", score: 170 },
+            { guestName: "Alya Putri", gameType: "QUIZ", score: 100 },
+          ],
+        },
+        wishes: {
+          create: [
+            {
+              name: "Fajar Nugraha",
+              message:
+                "Selamat menempuh hidup baru Reza & Nadira! Semoga sakinah mawaddah warahmah.",
             },
           ],
         },

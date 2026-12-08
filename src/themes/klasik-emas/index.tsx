@@ -13,6 +13,12 @@ import {
 import { GalleryWithLightbox } from "@/themes/shared/gallery-lightbox";
 import { GiftCards } from "@/themes/shared/gift-cards";
 import { RsvpAndWishesSection } from "@/themes/shared/rsvp-wishes";
+import { WeddingGamesSection } from "@/themes/shared/wedding-games";
+import {
+  AddToCalendarLink,
+  DressCodeAndStreamSection,
+} from "@/themes/shared/event-extras";
+import { resolveColorPalette } from "@/lib/palettes";
 import { formatIndonesianDate } from "@/lib/utils";
 import { SITE_NAME } from "@/lib/constants";
 
@@ -49,6 +55,15 @@ export function KlasikEmasTheme({
   isPreviewWatermark,
   isDemo,
 }: ThemeComponentProps) {
+  const palette = resolveColorPalette(
+    invitation.colorPalette,
+    invitation.themeSlug
+  );
+  const hasCustomPalette =
+    Boolean(invitation.colorPalette) &&
+    invitation.colorPalette !== "default" &&
+    invitation.colorPalette !== "klasik-emas";
+
   const { audioRef, isOpened, isMuted, openInvitation, toggleMute } =
     useInvitationAudio(invitation.musicUrl);
 
@@ -61,7 +76,14 @@ export function KlasikEmasTheme({
   const primaryEvent = invitation.events[0];
 
   return (
-    <div className="min-h-screen bg-ivory text-charcoal">
+    <div
+      style={
+        hasCustomPalette
+          ? { backgroundColor: palette.bg, color: palette.text }
+          : undefined
+      }
+      className="min-h-screen bg-ivory text-charcoal transition-colors duration-300"
+    >
       <AudioAndWatermarkOverlay
         musicUrl={invitation.musicUrl}
         audioRef={audioRef}
@@ -251,22 +273,35 @@ export function KlasikEmasTheme({
                       </p>
                     </div>
 
-                    {ev.mapsUrl ? (
-                      <div className="mt-6">
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                      {ev.mapsUrl ? (
                         <a
                           href={ev.mapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-gold/50 px-5 text-xs font-medium text-charcoal transition-colors hover:bg-sand/70"
+                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-gold/50 px-4 text-xs font-medium text-charcoal transition-colors hover:bg-sand/70"
                         >
                           <MapPin className="h-3.5 w-3.5 text-gold" />
-                          Buka Penunjuk Google Maps
+                          Google Maps
                         </a>
-                      </div>
-                    ) : null}
+                      ) : null}
+                      <AddToCalendarLink
+                        title={`Pernikahan ${coupleShort} (${ev.type})`}
+                        dateIso={ev.date}
+                        venueName={ev.venueName}
+                        address={ev.address}
+                        palette={palette}
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
+
+              <DressCodeAndStreamSection
+                dressCode={invitation.dressCode}
+                liveStreamUrl={invitation.liveStreamUrl}
+                palette={palette}
+              />
             </Reveal>
           ) : null}
 
@@ -320,6 +355,21 @@ export function KlasikEmasTheme({
                   </div>
                 ))}
               </div>
+            </Reveal>
+          ) : null}
+
+          {/* Interactive Mini-Games & Quiz Leaderboard */}
+          {invitation.enableGame ? (
+            <Reveal className="mt-16">
+              <WeddingGamesSection
+                invitationId={invitation.id}
+                coupleShort={coupleShort}
+                defaultGuestName={guestName}
+                questions={invitation.quizQuestions}
+                initialScores={invitation.gameScores}
+                palette={palette}
+                isDemo={isDemo}
+              />
             </Reveal>
           ) : null}
 

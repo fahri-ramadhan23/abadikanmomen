@@ -13,6 +13,10 @@ import { sanitizeText } from "@/lib/sanitize";
 import { formatIndonesianDate } from "@/lib/utils";
 import { resolveThemeComponent } from "@/themes";
 import type { InvitationViewData } from "@/themes/types";
+import {
+  getDefaultQuizQuestions,
+  type QuizQuestionItem,
+} from "@/lib/palettes";
 import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +35,7 @@ async function loadInvitationBySlug(slug: string) {
         gallery: { orderBy: { order: "asc" } },
         loveStories: { orderBy: { order: "asc" } },
         giftAccounts: true,
+        gameScores: { orderBy: { score: "desc" }, take: 10 },
         wishes: { orderBy: { createdAt: "desc" }, take: 60 },
       },
     });
@@ -163,10 +168,22 @@ export default async function PublicInvitationPage({
   const guestName = to ? sanitizeText(to, 80) || "Tamu Undangan" : "Tamu Undangan";
   const preset = SALUTATION_PRESETS[inv.salutation];
 
+  const rawQuiz = Array.isArray(inv.quizQuestions)
+    ? (inv.quizQuestions as unknown as QuizQuestionItem[])
+    : [];
+  const quizQuestions =
+    rawQuiz.length > 0
+      ? rawQuiz
+      : getDefaultQuizQuestions(
+          inv.groomNick || "Mempelai Pria",
+          inv.brideNick || "Mempelai Wanita"
+        );
+
   const viewData: InvitationViewData = {
     id: inv.id,
     slug: inv.slug,
     themeSlug: inv.theme.slug,
+    colorPalette: inv.colorPalette || "default",
     salutation: inv.salutation,
     salutationGreeting: preset.greeting,
     groomName: inv.groomName || "Mempelai Pria",
@@ -182,6 +199,10 @@ export default async function PublicInvitationPage({
     openingText: inv.openingText || preset.openings[0],
     closingText: inv.closingText || preset.closings[0],
     musicUrl: inv.musicUrl,
+    enableGame: inv.enableGame,
+    quizQuestions,
+    dressCode: inv.dressCode,
+    liveStreamUrl: inv.liveStreamUrl,
     removeWatermark: Boolean(
       isPublicActive && inv.package?.removeWatermark
     ),
@@ -213,6 +234,13 @@ export default async function PublicInvitationPage({
       accountName: acc.accountName,
       accountNumber: acc.accountNumber,
       qrUrl: acc.qrUrl,
+    })),
+    gameScores: inv.gameScores.map((gs) => ({
+      id: gs.id,
+      guestName: gs.guestName,
+      gameType: gs.gameType === "BOUQUET" ? "BOUQUET" : "QUIZ",
+      score: gs.score,
+      createdAt: gs.createdAt.toISOString(),
     })),
     wishes: inv.wishes.map((w) => ({
       id: w.id,
