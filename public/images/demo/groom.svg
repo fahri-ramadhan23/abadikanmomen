@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none">
+    <rect width="480" height="600" fill="#EFE6DA"/>
+    <rect x="24" y="24" width="432" height="552" rx="18" stroke="#B8935A" stroke-opacity="0.45"/>
+    <circle cx="240" cy="215" r="72" fill="#2F3E36" fill-opacity="0.14" stroke="#B8935A"/>
+    <path d="M128 490 C135 375 185 335 240 335 C295 335 345 375 352 490" fill="#2F3E36" fill-opacity="0.18" stroke="#2F3E36" stroke-opacity="0.4"/>
+    <text x="240" y="538" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#24211E">Aras Pramudya</text>
+  </svg>

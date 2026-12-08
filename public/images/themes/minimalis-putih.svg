@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <rect width="600" height="800" fill="#FFFFFF"/>
+  <rect x="36" y="36" width="528" height="728" stroke="#24211E" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="84" y="130" font-family="sans-serif" font-size="12" letter-spacing="4" fill="#24211E" opacity="0.55">UNDANGAN PERNIKAHAN</text>
+  <line x1="84" y1="154" x2="180" y2="154" stroke="#24211E" stroke-width="1"/>
+  <text x="84" y="290" font-family="Georgia, serif" font-size="76" fill="#24211E">Aras</text>
+  <text x="84" y="355" font-family="Georgia, serif" font-style="italic" font-size="36" fill="#B8935A">&amp;</text>
+  <text x="84" y="435" font-family="Georgia, serif" font-size="76" fill="#24211E">Nadia</text>
+  <rect x="84" y="485" width="432" height="120" fill="#FAF7F2"/>
+  <text x="112" y="535" font-family="sans-serif" font-size="12" letter-spacing="3" fill="#24211E" opacity="0.55">14 . 02 . 2027</text>
+  <text x="112" y="570" font-family="Georgia, serif" font-size="20" fill="#24211E">Pendopo Agung Ambarrukmo</text>
+  <rect x="84" y="650" width="210" height="46" fill="#24211E"/>
+  <text x="189" y="678" text-anchor="middle" font-family="sans-serif" font-size="12" letter-spacing="2" fill="#FFFFFF">BUKA UNDANGAN</text>
+</svg>
