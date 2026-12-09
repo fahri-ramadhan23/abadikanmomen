@@ -408,7 +408,215 @@ async function main() {
     });
   }
 
-  console.log(`Seed completed. Admin account ready: ${admin.email}`);
+  // Sample customer (USER) account with complete invitation, guests, RSVPs, and orders
+  const customerHash = await bcrypt.hash("UserAbadikan2026!", 12);
+  const customer = await prisma.user.upsert({
+    where: { email: "pelanggan@abadikanmomen.id" },
+    update: {
+      passwordHash: customerHash,
+      role: "USER",
+      isActive: true,
+    },
+    create: {
+      name: "Citra Maharani",
+      email: "pelanggan@abadikanmomen.id",
+      passwordHash: customerHash,
+      role: "USER",
+      isActive: true,
+    },
+  });
+
+  const keratonTheme = await prisma.theme.findUniqueOrThrow({
+    where: { slug: "jawa-keraton" },
+  });
+  const malamTheme = await prisma.theme.findUniqueOrThrow({
+    where: { slug: "malam-keemasan" },
+  });
+  const premiumPkg = await prisma.package.findUniqueOrThrow({
+    where: { slug: "premium" },
+  });
+
+  let customerInv = await prisma.invitation.findUnique({
+    where: { slug: "putra-dan-citra" },
+  });
+
+  if (!customerInv) {
+    customerInv = await prisma.invitation.create({
+      data: {
+        userId: customer.id,
+        themeId: keratonTheme.id,
+        packageId: premiumPkg.id,
+        slug: "putra-dan-citra",
+        status: "AKTIF",
+        colorPalette: "sogan-keraton",
+        enableGame: true,
+        quizQuestions: JSON.parse(
+          JSON.stringify(getDefaultQuizQuestions("Putra", "Citra"))
+        ),
+        dressCode: "Batik / Kebaya Bernuansa Cokelat Sogan & Krem",
+        liveStreamUrl: "https://youtube.com",
+        salutation: "ISLAMI",
+        groomName: "Putra Wijaya, S.E.",
+        groomNick: "Putra",
+        groomParents: "Putra Bapak H. Suryono Wijaya & Ibu Hj. Endang",
+        groomBio: "Pengusaha kuliner nusantara di Surakarta.",
+        groomPhoto: "/images/demo/groom.svg",
+        brideName: "Citra Maharani, S.Ds.",
+        brideNick: "Citra",
+        brideParents: "Putri Bapak Drs. Prabowo & Ibu Hj. Kartika",
+        brideBio: "Desainer tekstil dan pecinta batik klasik.",
+        bridePhoto: "/images/demo/bride.svg",
+        openingText: SALUTATION_PRESETS.ISLAMI.openings[0],
+        closingText: SALUTATION_PRESETS.ISLAMI.closings[0],
+        musicUrl: "/audio/janji-suci.wav",
+        expiresAt: expiryDate,
+        events: {
+          create: [
+            {
+              type: "AKAD",
+              date: weddingDate,
+              startTime: "08.00 WIB",
+              endTime: "10.00 WIB",
+              venueName: "Ndalam Wuryaningratan",
+              address: "Jl. Brigjend Slamet Riyadi No. 261, Surakarta",
+              mapsUrl: "https://maps.google.com/?q=Ndalam+Wuryaningratan+Solo",
+            },
+            {
+              type: "RESEPSI",
+              date: weddingDate,
+              startTime: "11.00 WIB",
+              endTime: "13.30 WIB",
+              venueName: "Gedung Graha Saba Buana",
+              address: "Jl. Letjen Suprapto No. 80B, Sumber, Surakarta",
+              mapsUrl: "https://maps.google.com/?q=Graha+Saba+Buana+Solo",
+            },
+          ],
+        },
+        gallery: {
+          create: [
+            { url: "/images/demo/gallery-1.svg", caption: "Taman Keraton", order: 0 },
+            { url: "/images/demo/gallery-2.svg", caption: "Sesi Prewedding Batik", order: 1 },
+            { url: "/images/demo/gallery-3.svg", caption: "Momen Lamaran", order: 2 },
+          ],
+        },
+        loveStories: {
+          create: [
+            {
+              title: "Pertemuan di Pameran Kriya",
+              date: "Agustus 2023",
+              body: "Berkenalan di pameran batik Surakarta dan menemukan banyak kesamaan impian.",
+              order: 0,
+            },
+            {
+              title: "Peningsetan & Lamaran",
+              date: "Maret 2026",
+              body: "Kedua keluarga bersilaturahmi hangat untuk meminang dan menentukan hari baik.",
+              order: 1,
+            },
+          ],
+        },
+        guests: {
+          create: [
+            { name: "Bpk. H. Suryono & Ibu", phone: "6281234567801", sentAt: new Date() },
+            { name: "Keluarga dr. Hendrawan", phone: "6281234567802", sentAt: new Date() },
+            { name: "Rina Wulandari", phone: "6281234567803" },
+            { name: "Dimas Pratama", phone: "6281234567804" },
+            { name: "Ibu Hj. Kartika Sari", phone: "" },
+          ],
+        },
+        rsvps: {
+          create: [
+            { guestName: "Bpk. H. Suryono & Ibu", status: "HADIR", guestCount: 2 },
+            { guestName: "Keluarga dr. Hendrawan", status: "HADIR", guestCount: 3 },
+            { guestName: "Dimas Pratama", status: "TIDAK_HADIR", guestCount: 0 },
+          ],
+        },
+        wishes: {
+          create: [
+            {
+              name: "Keluarga dr. Hendrawan",
+              message: "Nderek mangayubagya Putra & Citra. Semoga menjadi keluarga sakinah mawaddah warahmah.",
+            },
+            {
+              name: "Rina Wulandari",
+              message: "Selamat berbahagia Citra & Putra! Lancar sampai hari H.",
+            },
+          ],
+        },
+        giftAccounts: {
+          create: [
+            {
+              type: "BANK",
+              provider: "SeaBank",
+              accountName: "Moh Fahri Ramadhan",
+              accountNumber: "901944928020",
+            },
+          ],
+        },
+        gameScores: {
+          create: [
+            { guestName: "Rina Wulandari", gameType: "MEMORY", score: 170 },
+            { guestName: "Dimas Pratama", gameType: "QUIZ", score: 100 },
+          ],
+        },
+        orders: {
+          create: [
+            {
+              userId: customer.id,
+              packageId: premiumPkg.id,
+              amount: premiumPkg.price,
+              status: "PAID",
+              paymentMethod: "Transfer SeaBank",
+              paidAt: new Date(),
+              note: "Pembayaran SeaBank terverifikasi",
+            },
+          ],
+        },
+      },
+    });
+  }
+
+  const pendingInv = await prisma.invitation.findUnique({
+    where: { slug: "fajar-dan-intan" },
+  });
+  if (!pendingInv) {
+    await prisma.invitation.create({
+      data: {
+        userId: customer.id,
+        themeId: malamTheme.id,
+        packageId: exclusivePkg.id,
+        slug: "fajar-dan-intan",
+        status: "MENUNGGU_PEMBAYARAN",
+        colorPalette: "malam-keemasan",
+        enableGame: true,
+        quizQuestions: JSON.parse(
+          JSON.stringify(getDefaultQuizQuestions("Fajar", "Intan"))
+        ),
+        salutation: "UMUM",
+        groomName: "Fajar Pratama",
+        groomNick: "Fajar",
+        brideName: "Intan Permata",
+        brideNick: "Intan",
+        openingText: SALUTATION_PRESETS.UMUM.openings[0],
+        closingText: SALUTATION_PRESETS.UMUM.closings[0],
+        musicUrl: "/audio/embun-pagi.wav",
+        orders: {
+          create: [
+            {
+              userId: customer.id,
+              packageId: exclusivePkg.id,
+              amount: exclusivePkg.price,
+              status: "PENDING",
+            },
+          ],
+        },
+      },
+    });
+  }
+
+  console.log(
+    `Seed completed. Admin: ${admin.email} | User: ${customer.email} | UserInvitationId: ${customerInv.id}`
+  );
 }
 
 main()

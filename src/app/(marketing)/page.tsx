@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArrowRight,
   CalendarCheck,
   Clock,
   Gamepad2,
@@ -8,6 +9,8 @@ import {
   MessageSquareHeart,
   Music,
   Palette,
+  ShieldCheck,
+  Sparkles,
   Wallet,
 } from "lucide-react";
 import { COLOR_PALETTES } from "@/lib/palettes";
@@ -67,31 +70,44 @@ export default async function LandingPage() {
       <section className="relative overflow-hidden border-b border-gold/20 py-16 sm:py-24 lg:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-gold">
-              Undangan Pernikahan Digital Indonesia
-            </p>
-            <h1 className="mt-4 font-heading text-4xl font-semibold leading-[1.12] text-charcoal xs:text-5xl lg:text-6xl">
-              Kabar Bahagia yang Tersampaikan dengan Anggun dan Tulus
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-charcoal shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              <span>12 Desain Tema &bull; 12 Palet Warna &bull; 3 Mini-Game Tamu</span>
+            </div>
+            <h1 className="mt-5 font-heading text-4xl font-semibold leading-[1.1] text-charcoal xs:text-5xl lg:text-6xl">
+              Kabar Bahagia yang Tersampaikan dengan Anggun dan Berkesan
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/75 sm:text-lg">
-              {SITE_TAGLINE} Dirancang rapi dengan sentuhan premium, mudah diisi
-              sendiri, serta nyaman dibuka oleh seluruh keluarga dari ponsel.
+              {SITE_TAGLINE} Dilengkapi pilihan adat hingga modern, bebas ganti
+              warna sesuka hati, serta permainan interaktif yang membuat tamu
+              antusias membuka undangan Anda.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Button size="lg" variant="primary" asChild>
-                <Link href="/register">Pesan Sekarang</Link>
+                <Link href="/register">Buat Undangan Sekarang</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="/tema">Lihat Tema</Link>
+                <Link href="/tema">Lihat 12 Desain Tema</Link>
+              </Button>
+              <Button size="lg" variant="ghost" asChild>
+                <Link href="/aras-dan-nadia?to=Tamu+Kehormatan">
+                  Lihat Contoh Jadi &rarr;
+                </Link>
               </Button>
             </div>
 
-            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-gold/25 pt-6">
+            <dl className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-gold/25 pt-6 sm:grid-cols-4">
               <div>
                 <dt className="text-xs text-charcoal/60">Mulai dari</dt>
                 <dd className="mt-0.5 font-heading text-2xl font-semibold text-charcoal">
                   Rp49.000
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-charcoal/60">Variasi Gaya</dt>
+                <dd className="mt-0.5 font-heading text-2xl font-semibold text-charcoal">
+                  144 Warna
                 </dd>
               </div>
               <div>
@@ -100,51 +116,83 @@ export default async function LandingPage() {
                   Tanpa Batas
                 </dd>
               </div>
-              <div>
-                <dt className="text-xs text-charcoal/60">Siap Dibagikan</dt>
+              <div className="hidden sm:block">
+                <dt className="text-xs text-charcoal/60">Hiburan Tamu</dt>
                 <dd className="mt-0.5 font-heading text-2xl font-semibold text-charcoal">
-                  &plusmn; 10 Menit
+                  3 Mini-Game
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className="flex justify-center lg:col-span-5">
+          <div className="relative flex justify-center lg:col-span-5">
             <div
-              aria-label="Ilustrasi tampilan undangan di layar ponsel"
-              className="relative w-full max-w-[310px] rounded-[2.6rem] border-[6px] border-charcoal bg-charcoal p-2.5 shadow-soft"
-            >
-              <div className="mx-auto mb-2 h-1.5 w-16 rounded-full bg-ivory/25" />
-              <div className="rounded-[2rem] border border-gold/45 bg-ivory px-6 py-10 text-center">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-gold">
-                  Undangan Pernikahan
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 rounded-full bg-sand/70 blur-3xl"
+            />
+            <div className="relative">
+              {/* Floating feature badge top-left */}
+              <div className="absolute -left-5 top-10 z-10 hidden rounded-2xl border border-gold/35 bg-white/95 px-3.5 py-2.5 shadow-soft sm:block">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-gold">
+                  Fitur Favorit
                 </p>
-                <div className="mx-auto my-5 flex h-24 w-24 items-center justify-center rounded-full border border-gold/45 bg-sand/70 font-heading text-3xl text-charcoal">
-                  A &amp; N
-                </div>
-                <h2 className="font-heading text-3xl font-semibold text-charcoal">
-                  Aras &amp; Nadia
-                </h2>
-                <div className="mx-auto my-3 w-20 gold-divider" />
-                <p className="text-xs text-charcoal/70">
-                  Sabtu, 14 Februari 2027 &bull; Yogyakarta
+                <p className="text-xs font-medium text-charcoal">
+                  Kuis &amp; Game Tangkap Buket
                 </p>
+              </div>
 
-                <div className="mt-6 rounded-xl border border-gold/25 bg-sand/45 px-4 py-3">
-                  <p className="text-[11px] text-charcoal/65">
-                    Kepada Yth. Bapak/Ibu/Saudara/i
-                  </p>
-                  <p className="mt-0.5 font-heading text-lg font-semibold text-charcoal">
-                    Keluarga Bpk. Hendra
-                  </p>
+              {/* Floating feature badge bottom-right */}
+              <div className="absolute -right-5 bottom-14 z-10 hidden rounded-2xl border border-gold/35 bg-white/95 px-3.5 py-2.5 shadow-soft sm:block">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-deep-green">
+                  12 Palet Warna
+                </p>
+                <div className="mt-1 flex items-center gap-1">
+                  {COLOR_PALETTES.slice(0, 6).map((p) => (
+                    <span
+                      key={p.id}
+                      className="h-3 w-3 rounded-full border border-black/10"
+                      style={{ backgroundColor: p.accent }}
+                    />
+                  ))}
                 </div>
+              </div>
 
-                <Link
-                  href="/demo/klasik-emas"
-                  className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-full bg-deep-green px-5 text-xs font-medium tracking-wider text-ivory transition-colors hover:bg-deep-green/90"
-                >
-                  Buka Undangan
-                </Link>
+              <div
+                aria-label="Ilustrasi tampilan undangan di layar ponsel"
+                className="relative w-full max-w-[310px] rounded-[2.6rem] border-[6px] border-charcoal bg-charcoal p-2.5 shadow-soft"
+              >
+                <div className="mx-auto mb-2 h-1.5 w-16 rounded-full bg-ivory/25" />
+                <div className="rounded-[2rem] border border-gold/45 bg-ivory px-6 py-10 text-center">
+                  <p className="text-[10px] uppercase tracking-[0.28em] text-gold">
+                    Undangan Pernikahan
+                  </p>
+                  <div className="mx-auto my-5 flex h-24 w-24 items-center justify-center rounded-full border border-gold/45 bg-sand/70 font-heading text-3xl text-charcoal">
+                    A &amp; N
+                  </div>
+                  <h2 className="font-heading text-3xl font-semibold text-charcoal">
+                    Aras &amp; Nadia
+                  </h2>
+                  <div className="mx-auto my-3 w-20 gold-divider" />
+                  <p className="text-xs text-charcoal/70">
+                    Sabtu, 14 Februari 2027 &bull; Yogyakarta
+                  </p>
+
+                  <div className="mt-6 rounded-xl border border-gold/25 bg-sand/45 px-4 py-3">
+                    <p className="text-[11px] text-charcoal/65">
+                      Kepada Yth. Bapak/Ibu/Saudara/i
+                    </p>
+                    <p className="mt-0.5 font-heading text-lg font-semibold text-charcoal">
+                      Keluarga Bpk. Hendra
+                    </p>
+                  </div>
+
+                  <Link
+                    href="/aras-dan-nadia?to=Keluarga+Bpk.+Hendra"
+                    className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-full bg-deep-green px-5 text-xs font-medium tracking-wider text-ivory transition-colors hover:bg-deep-green/90"
+                  >
+                    Buka Undangan Contoh
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -236,15 +284,25 @@ export default async function LandingPage() {
                 description="Silakan hubungi kami melalui WhatsApp untuk melihat contoh desain terbaru."
               />
             ) : (
-              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {themes.slice(0, 6).map((theme) => (
-                  <ThemeCard
-                    key={theme.id}
-                    theme={theme}
-                    waNumber={site.waNumber}
-                  />
-                ))}
-              </div>
+              <>
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                  {themes.slice(0, 6).map((theme) => (
+                    <ThemeCard
+                      key={theme.id}
+                      theme={theme}
+                      waNumber={site.waNumber}
+                    />
+                  ))}
+                </div>
+                <div className="mt-10 text-center">
+                  <Button size="lg" variant="outline" asChild>
+                    <Link href="/tema">
+                      Jelajahi Seluruh {themes.length} Desain Tema &amp; Kategori Selera
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -283,6 +341,29 @@ export default async function LandingPage() {
               );
             })}
           </div>
+
+          {/* Interactive Game Highlight Banner */}
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl border border-gold/35 bg-white/90 p-7 shadow-card sm:p-9 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
+                Pengalaman Tamu Lebih Seru
+              </p>
+              <h3 className="mt-2 font-heading text-2xl font-semibold text-charcoal sm:text-3xl">
+                Dilengkapi 3 Mini-Game Interaktif &amp; Papan Skor Tamu
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-charcoal/75">
+                Buat undangan Anda lebih berkesan dibanding undangan biasa. Tamu
+                dapat menjawab <strong>Kuis Kenal Mempelai</strong>, bermain{" "}
+                <strong>Tangkap Buket Bunga</strong>, dan{" "}
+                <strong>Cocok Kartu Momen</strong> langsung dari layar ponsel.
+              </p>
+            </div>
+            <Button size="lg" variant="primary" asChild className="shrink-0">
+              <Link href="/aras-dan-nadia?to=Sahabat+Kami">
+                Coba Mainkan Contohnya
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -310,6 +391,36 @@ export default async function LandingPage() {
                 waNumber={site.waNumber}
               />
             ))}
+          </div>
+
+          <div className="mt-10 grid gap-4 rounded-2xl border border-gold/25 bg-sand/40 p-5 text-xs text-charcoal/80 sm:grid-cols-3 sm:p-6">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-deep-green" />
+              <div>
+                <p className="font-semibold text-charcoal">Bebas Revisi Data</p>
+                <p className="mt-0.5 text-charcoal/70">
+                  Ubah foto, jam acara, dan titik lokasi kapan pun tanpa ganti link.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Wallet className="mt-0.5 h-4 w-4 shrink-0 text-deep-green" />
+              <div>
+                <p className="font-semibold text-charcoal">Pembayaran Resmi</p>
+                <p className="mt-0.5 text-charcoal/70">
+                  {site.paymentAccounts} &bull; Sekali bayar tanpa biaya bulanan.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-deep-green" />
+              <div>
+                <p className="font-semibold text-charcoal">Coba Draf Gratis</p>
+                <p className="mt-0.5 text-charcoal/70">
+                  Susun &amp; lihat pratinjau undangan lebih dulu sebelum membayar.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
