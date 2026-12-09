@@ -155,13 +155,13 @@ export function NewInvitationStarter({
 
         <div className="mt-8 border-t border-gold/20 pt-6">
           <h3 className="font-heading text-xl font-semibold text-charcoal">
-            Pilih Palet Warna Undangan (10 Warna Tersedia)
+            Pilih Palet Warna Undangan (12 Warna Tersedia)
           </h3>
           <p className="mt-0.5 text-xs text-charcoal/65">
             Bebas padukan tema pilihan Anda dengan nuansa warna favorit.
           </p>
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
             {COLOR_PALETTES.map((p) => {
               const active = selectedPalette === p.id;
               return (

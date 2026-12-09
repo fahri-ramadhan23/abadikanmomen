@@ -193,7 +193,34 @@ export type KnownThemeSlug =
   | "biru-samudra"
   | "terracotta-senja"
   | "rustic-sage"
-  | "minimalis-putih";
+  | "minimalis-putih"
+  | "jawa-keraton"
+  | "maroon-mahkota"
+  | "kubah-zamrud"
+  | "lilac-impian"
+  | "malam-keemasan"
+  | "taman-sakura";
+
+export type ThemeCategory =
+  | "Adat & Klasik"
+  | "Romantis & Pastel"
+  | "Modern & Mewah"
+  | "Natural & Islami";
+
+export const THEME_CATEGORIES: Record<KnownThemeSlug, ThemeCategory> = {
+  "klasik-emas": "Adat & Klasik",
+  "jawa-keraton": "Adat & Klasik",
+  "maroon-mahkota": "Adat & Klasik",
+  "rona-blush": "Romantis & Pastel",
+  "lilac-impian": "Romantis & Pastel",
+  "taman-sakura": "Romantis & Pastel",
+  "biru-samudra": "Modern & Mewah",
+  "malam-keemasan": "Modern & Mewah",
+  "minimalis-putih": "Modern & Mewah",
+  "terracotta-senja": "Natural & Islami",
+  "rustic-sage": "Natural & Islami",
+  "kubah-zamrud": "Natural & Islami",
+};
 
 export interface SeedThemeItem {
   slug: KnownThemeSlug;
@@ -237,6 +264,56 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     sortOrder: 3,
   },
   {
+    slug: "jawa-keraton",
+    name: "Jawa Keraton",
+    description:
+      "inspirasi sogan batik Jawa dan keemasan keraton dengan siluet gunungan yang khidmat serta berwibawa.",
+    previewImage: "/images/themes/jawa-keraton.svg",
+    accentColor: "#9C6B30",
+    isPremium: true,
+    sortOrder: 4,
+  },
+  {
+    slug: "kubah-zamrud",
+    name: "Kubah Zamrud",
+    description:
+      "Hijau zamrud teduh dengan lengkung kubah mihrab keemasan untuk nuansa pernikahan Islami yang syahdu.",
+    previewImage: "/images/themes/kubah-zamrud.svg",
+    accentColor: "#1B7359",
+    isPremium: false,
+    sortOrder: 5,
+  },
+  {
+    slug: "malam-keemasan",
+    name: "Malam Keemasan",
+    description:
+      "Latar hitam arang eksklusif dengan kilau tipografi emas bergaya resepsi ballroom malam hari.",
+    previewImage: "/images/themes/malam-keemasan.svg",
+    accentColor: "#D4AF6A",
+    isPremium: true,
+    sortOrder: 6,
+  },
+  {
+    slug: "maroon-mahkota",
+    name: "Maroon Mahkota",
+    description:
+      "Merah marun beludru berpadu ornamen garis klasik yang megah untuk perayaan adat Nusantara.",
+    previewImage: "/images/themes/maroon-mahkota.svg",
+    accentColor: "#8E2233",
+    isPremium: true,
+    sortOrder: 7,
+  },
+  {
+    slug: "lilac-impian",
+    name: "Lilac Impian",
+    description:
+      "Ungu lavender pastel yang lembut dan cerah bergaya kartu undangan modern Korea.",
+    previewImage: "/images/themes/lilac-impian.svg",
+    accentColor: "#7B5EA7",
+    isPremium: false,
+    sortOrder: 8,
+  },
+  {
     slug: "terracotta-senja",
     name: "Terracotta Senja",
     description:
@@ -244,7 +321,17 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/terracotta-senja.svg",
     accentColor: "#C85D3B",
     isPremium: true,
-    sortOrder: 4,
+    sortOrder: 9,
+  },
+  {
+    slug: "taman-sakura",
+    name: "Taman Sakura",
+    description:
+      "Perpaduan kelopak sakura lembut dan krem cerah untuk suasana pesta kebun penuh sukacita.",
+    previewImage: "/images/themes/taman-sakura.svg",
+    accentColor: "#D46A84",
+    isPremium: false,
+    sortOrder: 10,
   },
   {
     slug: "rustic-sage",
@@ -254,7 +341,7 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/rustic-sage.svg",
     accentColor: "#4F6658",
     isPremium: true,
-    sortOrder: 5,
+    sortOrder: 11,
   },
   {
     slug: "minimalis-putih",
@@ -264,7 +351,7 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/minimalis-putih.svg",
     accentColor: "#24211E",
     isPremium: false,
-    sortOrder: 6,
+    sortOrder: 12,
   },
 ];
 

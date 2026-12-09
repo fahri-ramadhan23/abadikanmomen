@@ -211,7 +211,7 @@ export default async function LandingPage() {
 
           <div className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-gold/25 bg-white/80 p-3.5">
             <span className="mr-1 text-xs font-medium text-charcoal/70">
-              Coba 10 Palet Warna:
+              Coba 12 Palet Warna:
             </span>
             {COLOR_PALETTES.map((p) => (
               <Link

@@ -22,7 +22,75 @@ import {
 import { formatIndonesianDate } from "@/lib/utils";
 import { SITE_NAME } from "@/lib/constants";
 
-export type ColorfulVariant = "arch-floral" | "coastal-card" | "sunset-arch";
+export type ColorfulVariant =
+  | "arch-floral"
+  | "coastal-card"
+  | "sunset-arch"
+  | "keraton-ornate"
+  | "mihrab-arch"
+  | "ballroom-dark"
+  | "pastel-pill";
+
+function VariantHeaderOrnament({
+  variant,
+  accent,
+}: {
+  variant: ColorfulVariant;
+  accent: string;
+}) {
+  if (variant === "keraton-ornate") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 42"
+        className="mx-auto mb-3 h-9 w-24"
+        fill="none"
+      >
+        <path
+          d="M60 4 L92 36 Q60 42 28 36 Z"
+          stroke={accent}
+          strokeWidth="1.5"
+          fill={accent}
+          fillOpacity="0.12"
+        />
+        <circle cx="60" cy="24" r="4" fill={accent} />
+      </svg>
+    );
+  }
+  if (variant === "mihrab-arch") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 36"
+        className="mx-auto mb-3 h-8 w-24"
+        fill="none"
+      >
+        <path
+          d="M24 32 C24 18 48 8 60 4 C72 8 96 18 96 32"
+          stroke={accent}
+          strokeWidth="1.5"
+        />
+        <circle cx="60" cy="18" r="3.5" fill={accent} />
+      </svg>
+    );
+  }
+  if (variant === "ballroom-dark") {
+    return (
+      <div
+        aria-hidden="true"
+        className="mx-auto mb-3 flex items-center justify-center gap-2.5"
+      >
+        <span className="h-px w-10" style={{ backgroundColor: accent }} />
+        <span
+          className="h-2.5 w-2.5 rotate-45 border"
+          style={{ borderColor: accent }}
+        />
+        <span className="h-px w-10" style={{ backgroundColor: accent }} />
+      </div>
+    );
+  }
+  return null;
+}
 
 export function ColorfulSuiteTheme({
   invitation,
@@ -49,7 +117,7 @@ export function ColorfulSuiteTheme({
 
   const tokens: ThemeStyleTokens = {
     cardClass:
-      "rounded-3xl border bg-white/95 shadow-sm",
+      "rounded-3xl border border-[var(--p-border)] bg-[var(--p-card)] text-[var(--p-text)] shadow-sm",
     accentTextClass: "font-semibold",
     buttonClass:
       "rounded-full bg-[var(--p-primary)] text-[var(--p-primary-fg)] hover:opacity-90",
@@ -74,16 +142,20 @@ export function ColorfulSuiteTheme({
   } as React.CSSProperties;
 
   const coverFrameClass =
-    variant === "arch-floral"
+    variant === "arch-floral" || variant === "mihrab-arch"
       ? "rounded-t-[10rem] rounded-b-3xl"
-      : variant === "sunset-arch"
-        ? "rounded-[2.5rem]"
-        : "rounded-3xl";
+      : variant === "pastel-pill"
+        ? "rounded-[3rem]"
+        : variant === "sunset-arch"
+          ? "rounded-[2.5rem]"
+          : "rounded-3xl";
 
   const portraitFrameClass =
-    variant === "coastal-card"
+    variant === "coastal-card" || variant === "ballroom-dark"
       ? "rounded-3xl"
-      : "rounded-t-full rounded-b-3xl";
+      : variant === "pastel-pill"
+        ? "rounded-[2.5rem]"
+        : "rounded-t-full rounded-b-3xl";
 
   return (
     <div
@@ -140,11 +212,12 @@ export function ColorfulSuiteTheme({
             </span>
 
             <div>
+              <VariantHeaderOrnament variant={variant} accent={palette.accent} />
               <div
                 style={{
                   backgroundColor: palette.surface,
                   borderColor: palette.border,
-                  color: palette.primary,
+                  color: palette.accent,
                 }}
                 className="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full border font-heading text-3xl font-semibold"
               >

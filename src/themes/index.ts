@@ -6,6 +6,12 @@ import { RusticSageTheme } from "@/themes/rustic-sage";
 import { RonaBlushTheme } from "@/themes/rona-blush";
 import { BiruSamudraTheme } from "@/themes/biru-samudra";
 import { TerracottaSenjaTheme } from "@/themes/terracotta-senja";
+import { JawaKeratonTheme } from "@/themes/jawa-keraton";
+import { MaroonMahkotaTheme } from "@/themes/maroon-mahkota";
+import { KubahZamrudTheme } from "@/themes/kubah-zamrud";
+import { LilacImpianTheme } from "@/themes/lilac-impian";
+import { MalamKeemasanTheme } from "@/themes/malam-keemasan";
+import { TamanSakuraTheme } from "@/themes/taman-sakura";
 import { SALUTATION_PRESETS, type KnownThemeSlug } from "@/lib/constants";
 import {
   THEME_DEFAULT_PALETTE,
@@ -22,6 +28,12 @@ export const THEME_COMPONENTS: Record<
   "terracotta-senja": TerracottaSenjaTheme,
   "rustic-sage": RusticSageTheme,
   "minimalis-putih": MinimalisPutihTheme,
+  "jawa-keraton": JawaKeratonTheme,
+  "maroon-mahkota": MaroonMahkotaTheme,
+  "kubah-zamrud": KubahZamrudTheme,
+  "lilac-impian": LilacImpianTheme,
+  "malam-keemasan": MalamKeemasanTheme,
+  "taman-sakura": TamanSakuraTheme,
 };
 
 export function resolveThemeComponent(

@@ -1,7 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { Award, Flower2, HelpCircle, RotateCcw, Sparkles, Trophy } from "lucide-react";
+import {
+  Award,
+  Crown,
+  Flower2,
+  Gem,
+  Grid2x2Check,
+  Heart,
+  HelpCircle,
+  RotateCcw,
+  Sparkles,
+  Trophy,
+} from "lucide-react";
 import type { ColorPaletteOption, QuizQuestionItem } from "@/lib/palettes";
 import type { GameScoreView } from "@/themes/types";
 import { submitGameScoreAction } from "@/server/actions/public-invitation";
@@ -13,6 +24,55 @@ interface FallingItem {
   speed: number;
   points: number;
   kind: "bouquet" | "ring" | "star";
+}
+
+type MemorySymbol = "ring" | "flower" | "heart" | "crown" | "star" | "trophy";
+
+interface MemoryCard {
+  id: number;
+  symbol: MemorySymbol;
+  matched: boolean;
+}
+
+const MEMORY_SYMBOLS: MemorySymbol[] = [
+  "ring",
+  "flower",
+  "heart",
+  "crown",
+  "star",
+  "trophy",
+];
+
+function createShuffledDeck(): MemoryCard[] {
+  const pairs = [...MEMORY_SYMBOLS, ...MEMORY_SYMBOLS];
+  for (let i = pairs.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = pairs[i]!;
+    pairs[i] = pairs[j]!;
+    pairs[j] = tmp;
+  }
+  return pairs.map((symbol, index) => ({
+    id: index,
+    symbol,
+    matched: false,
+  }));
+}
+
+function renderMemoryIcon(symbol: MemorySymbol) {
+  switch (symbol) {
+    case "ring":
+      return <Gem className="h-5 w-5" />;
+    case "flower":
+      return <Flower2 className="h-5 w-5" />;
+    case "heart":
+      return <Heart className="h-5 w-5" />;
+    case "crown":
+      return <Crown className="h-5 w-5" />;
+    case "star":
+      return <Sparkles className="h-5 w-5" />;
+    case "trophy":
+      return <Award className="h-5 w-5" />;
+  }
 }
 
 export function WeddingGamesSection({
@@ -37,25 +97,41 @@ export function WeddingGamesSection({
       ? defaultGuestName
       : "";
 
-  const [tab, setTab] = React.useState<"QUIZ" | "BOUQUET">("QUIZ");
+  const [tab, setTab] = React.useState<"QUIZ" | "BOUQUET" | "MEMORY">("QUIZ");
   const [playerName, setPlayerName] = React.useState(prefilled);
   const [scores, setScores] = React.useState<GameScoreView[]>(initialScores);
   const [savingScore, setSavingScore] = React.useState(false);
   const [scoreSavedMsg, setScoreSavedMsg] = React.useState<string | null>(null);
 
-  // Quiz state
+  // 1. Quiz state
   const [qIndex, setQIndex] = React.useState(0);
   const [pickedOption, setPickedOption] = React.useState<number | null>(null);
   const [correctCount, setCorrectCount] = React.useState(0);
   const [quizFinished, setQuizFinished] = React.useState(false);
 
-  // Bouquet Catcher arcade mini-game state
+  // 2. Bouquet Catcher state
   const [playingBouquet, setPlayingBouquet] = React.useState(false);
   const [bouquetTimeLeft, setBouquetTimeLeft] = React.useState(18);
   const [bouquetScore, setBouquetScore] = React.useState(0);
   const [bouquetFinished, setBouquetFinished] = React.useState(false);
   const [items, setItems] = React.useState<FallingItem[]>([]);
   const nextItemId = React.useRef(1);
+
+  // 3. Memory Match state
+  const [deck, setDeck] = React.useState<MemoryCard[]>(() =>
+    MEMORY_SYMBOLS.concat(MEMORY_SYMBOLS).map((symbol, id) => ({
+      id,
+      symbol,
+      matched: false,
+    }))
+  );
+  const [flippedIds, setFlippedIds] = React.useState<number[]>([]);
+  const [moves, setMoves] = React.useState(0);
+  const [memoryLocked, setMemoryLocked] = React.useState(false);
+
+  React.useEffect(() => {
+    setDeck(createShuffledDeck());
+  }, []);
 
   React.useEffect(() => {
     if (!playingBouquet) return;
@@ -142,8 +218,49 @@ export function WeddingGamesSection({
     setScoreSavedMsg(null);
   }
 
+  function resetMemory() {
+    setDeck(createShuffledDeck());
+    setFlippedIds([]);
+    setMoves(0);
+    setMemoryLocked(false);
+    setScoreSavedMsg(null);
+  }
+
+  function handleFlipCard(card: MemoryCard) {
+    if (memoryLocked || card.matched || flippedIds.includes(card.id)) return;
+
+    const nextFlipped = [...flippedIds, card.id];
+    setFlippedIds(nextFlipped);
+
+    if (nextFlipped.length === 2) {
+      setMoves((m) => m + 1);
+      const first = deck.find((c) => c.id === nextFlipped[0]);
+      const second = deck.find((c) => c.id === nextFlipped[1]);
+
+      if (first && second && first.symbol === second.symbol) {
+        setDeck((prev) =>
+          prev.map((c) =>
+            c.id === first.id || c.id === second.id
+              ? { ...c, matched: true }
+              : c
+          )
+        );
+        setFlippedIds([]);
+      } else {
+        setMemoryLocked(true);
+        window.setTimeout(() => {
+          setFlippedIds([]);
+          setMemoryLocked(false);
+        }, 650);
+      }
+    }
+  }
+
+  const memoryCompleted = deck.length > 0 && deck.every((c) => c.matched);
+  const memoryScore = Math.max(60, 180 - Math.max(0, moves - 6) * 10);
+
   async function recordLeaderboardScore(
-    gameType: "QUIZ" | "BOUQUET",
+    gameType: "QUIZ" | "BOUQUET" | "MEMORY",
     finalScore: number
   ) {
     const clean = playerName.trim();
@@ -201,7 +318,7 @@ export function WeddingGamesSection({
           style={{ color: palette.accent }}
           className="text-xs font-semibold uppercase tracking-[0.25em]"
         >
-          Hiburan Tamu Undangan
+          3 Permainan Interaktif Tamu
         </p>
         <h2
           style={{ color: palette.text }}
@@ -213,8 +330,8 @@ export function WeddingGamesSection({
           style={{ color: palette.muted }}
           className="mx-auto mt-1.5 max-w-lg text-sm"
         >
-          Ikuti permainan seru sambil menantikan hari bahagia {coupleShort} dan
-          catatkan nama Anda di papan skor tertinggi.
+          Pilih permainan favorit Anda sambil menantikan hari bahagia{" "}
+          {coupleShort} dan catatkan skor tertinggi di papan peringkat tamu.
         </p>
       </div>
 
@@ -226,52 +343,41 @@ export function WeddingGamesSection({
             borderColor: palette.border,
             color: palette.text,
           }}
-          className="rounded-3xl border p-6 shadow-sm lg:col-span-7"
+          className="rounded-3xl border p-5 shadow-sm sm:p-6 lg:col-span-7"
         >
-          {/* Switch Tabs */}
+          {/* 3 Game Switch Tabs */}
           <div
             style={{ backgroundColor: palette.surface }}
-            className="grid grid-cols-2 gap-1.5 rounded-2xl p-1.5"
+            className="grid grid-cols-3 gap-1 rounded-2xl p-1.5"
           >
-            <button
-              type="button"
-              onClick={() => {
-                setTab("QUIZ");
-                setScoreSavedMsg(null);
-              }}
-              style={
-                tab === "QUIZ"
-                  ? {
-                      backgroundColor: palette.primary,
-                      color: palette.primaryFg,
-                    }
-                  : { color: palette.text }
-              }
-              className="inline-flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-medium transition-colors"
-            >
-              <HelpCircle className="h-3.5 w-3.5" />
-              Kuis Kenal Mempelai
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setTab("BOUQUET");
-                setScoreSavedMsg(null);
-              }}
-              style={
-                tab === "BOUQUET"
-                  ? {
-                      backgroundColor: palette.primary,
-                      color: palette.primaryFg,
-                    }
-                  : { color: palette.text }
-              }
-              className="inline-flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-medium transition-colors"
-            >
-              <Flower2 className="h-3.5 w-3.5" />
-              Tangkap Buket Bunga
-            </button>
+            {(
+              [
+                ["QUIZ", "Kuis", HelpCircle],
+                ["BOUQUET", "Tangkap Buket", Flower2],
+                ["MEMORY", "Cocok Kartu", Grid2x2Check],
+              ] as const
+            ).map(([key, label, Icon]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setTab(key);
+                  setScoreSavedMsg(null);
+                }}
+                style={
+                  tab === key
+                    ? {
+                        backgroundColor: palette.primary,
+                        color: palette.primaryFg,
+                      }
+                    : { color: palette.text }
+                }
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-xs font-medium transition-colors"
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{label}</span>
+              </button>
+            ))}
           </div>
 
           {/* TAB 1: TRIVIA QUIZ */}
@@ -340,7 +446,7 @@ export function WeddingGamesSection({
                   </p>
                   <p className="mt-1 text-sm opacity-80">
                     {quizFinalScore >= 80
-                      ? `Wah, sahabat sejati ${coupleShort}!`
+                      ? `Sahabat sejati ${coupleShort}!`
                       : quizFinalScore >= 50
                         ? `Cukup kenal dekat dengan ${coupleShort}!`
                         : `Terima kasih sudah ikut menebak kisah ${coupleShort}!`}
@@ -384,15 +490,20 @@ export function WeddingGamesSection({
                   </div>
 
                   {scoreSavedMsg ? (
-                    <p className="mt-3 text-xs font-medium" style={{ color: palette.accent }}>
+                    <p
+                      className="mt-3 text-xs font-medium"
+                      style={{ color: palette.accent }}
+                    >
                       {scoreSavedMsg}
                     </p>
                   ) : null}
                 </div>
               )}
             </div>
-          ) : (
-            /* TAB 2: BOUQUET CATCHER ARCADE MINI-GAME */
+          ) : null}
+
+          {/* TAB 2: BOUQUET CATCHER */}
+          {tab === "BOUQUET" ? (
             <div className="mt-5">
               <div className="mb-3 flex items-center justify-between text-xs font-medium">
                 <span>Waktu: {bouquetTimeLeft} dtk</span>
@@ -450,10 +561,10 @@ export function WeddingGamesSection({
                           color:
                             item.kind === "ring"
                               ? "#FFFFFF"
-                              : palette.primary,
+                              : palette.accent,
                           borderColor: palette.border,
                         }}
-                        className="absolute -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border shadow-sm transition-transform active:scale-75"
+                        className="absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border shadow-sm transition-transform active:scale-75"
                       >
                         {item.kind === "ring" ? (
                           <Award className="h-5 w-5" />
@@ -524,7 +635,110 @@ export function WeddingGamesSection({
                 ) : null}
               </div>
             </div>
-          )}
+          ) : null}
+
+          {/* TAB 3: MEMORY MATCH CARD GAME */}
+          {tab === "MEMORY" ? (
+            <div className="mt-5">
+              <div className="mb-3 flex items-center justify-between text-xs font-medium">
+                <span>Langkah Tebakan: {moves}</span>
+                <button
+                  type="button"
+                  onClick={resetMemory}
+                  className="inline-flex items-center gap-1 opacity-75 hover:opacity-100"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Acak Ulang
+                </button>
+              </div>
+
+              {!memoryCompleted ? (
+                <div className="grid grid-cols-4 gap-2.5">
+                  {deck.map((card) => {
+                    const isFaceUp =
+                      card.matched || flippedIds.includes(card.id);
+                    return (
+                      <button
+                        key={card.id}
+                        type="button"
+                        onClick={() => handleFlipCard(card)}
+                        aria-label={`Kartu memori ${card.id + 1}`}
+                        style={{
+                          backgroundColor: isFaceUp
+                            ? palette.surface
+                            : palette.bg,
+                          borderColor: palette.border,
+                          color: isFaceUp ? palette.accent : palette.muted,
+                        }}
+                        className="flex h-16 items-center justify-center rounded-2xl border font-heading text-lg font-semibold transition-transform active:scale-95"
+                      >
+                        {isFaceUp ? renderMemoryIcon(card.symbol) : "?"}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="py-5 text-center">
+                  <Crown
+                    className="mx-auto h-9 w-9"
+                    style={{ color: palette.accent }}
+                  />
+                  <p className="mt-2 text-xs uppercase tracking-widest opacity-70">
+                    Semua Pasangan Kartu Cocok ({moves} langkah)
+                  </p>
+                  <p className="mt-1 font-heading text-4xl font-semibold">
+                    {memoryScore} poin
+                  </p>
+                  <div className="mx-auto mt-4 flex max-w-xs flex-col gap-2">
+                    <input
+                      type="text"
+                      value={playerName}
+                      onChange={(e) => setPlayerName(e.target.value)}
+                      placeholder="Nama Anda untuk Papan Skor"
+                      style={{
+                        borderColor: palette.border,
+                        backgroundColor: palette.bg,
+                        color: palette.text,
+                      }}
+                      className="h-9 rounded-xl border px-3 text-center text-xs"
+                    />
+                    <div className="flex justify-center gap-2">
+                      <button
+                        type="button"
+                        disabled={savingScore}
+                        onClick={() =>
+                          void recordLeaderboardScore("MEMORY", memoryScore)
+                        }
+                        style={{
+                          backgroundColor: palette.primary,
+                          color: palette.primaryFg,
+                        }}
+                        className="h-9 flex-1 rounded-full px-4 text-xs font-medium"
+                      >
+                        {savingScore ? "Menyimpan..." : "Simpan Skor"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={resetMemory}
+                        style={{ borderColor: palette.border }}
+                        className="h-9 rounded-full border px-4 text-xs font-medium"
+                      >
+                        Main Lagi
+                      </button>
+                    </div>
+                  </div>
+                  {scoreSavedMsg ? (
+                    <p
+                      className="mt-2 text-xs font-medium"
+                      style={{ color: palette.accent }}
+                    >
+                      {scoreSavedMsg}
+                    </p>
+                  ) : null}
+                </div>
+              )}
+            </div>
+          ) : null}
         </div>
 
         {/* Live Guest Leaderboard */}
@@ -561,7 +775,7 @@ export function WeddingGamesSection({
                   }}
                   className="flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-xs"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <span
                       style={{
                         backgroundColor:
@@ -577,7 +791,9 @@ export function WeddingGamesSection({
                       <p className="text-[10px] opacity-65">
                         {entry.gameType === "BOUQUET"
                           ? "Tangkap Buket"
-                          : "Kuis Mempelai"}
+                          : entry.gameType === "MEMORY"
+                            ? "Cocok Kartu"
+                            : "Kuis Mempelai"}
                       </p>
                     </div>
                   </div>

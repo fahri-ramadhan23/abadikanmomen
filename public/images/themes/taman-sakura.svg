@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <rect width="600" height="800" fill="#FFF7F5"/>
+  <circle cx="80" cy="95" r="95" fill="#FDE2E6"/>
+  <circle cx="520" cy="110" r="70" fill="#FCE8D8"/>
+  <circle cx="515" cy="705" r="110" fill="#FDE2E6"/>
+  <rect x="56" y="56" width="488" height="688" rx="32" fill="#FFFFFF" stroke="#D46A84" stroke-opacity="0.38" stroke-width="1.5"/>
+  <circle cx="300" cy="215" r="66" fill="#FFF2F4" stroke="#D46A84" stroke-width="1.2"/>
+  <text x="300" y="228" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#963653">A &amp; N</text>
+  <text x="300" y="336" text-anchor="middle" font-family="sans-serif" font-size="12" letter-spacing="4.5" fill="#D46A84">GARDEN BLOSSOM</text>
+  <text x="300" y="404" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#3D1E28">Aras &amp; Nadia</text>
+  <text x="300" y="482" text-anchor="middle" font-family="Georgia, serif" font-size="19" fill="#3D1E28">Sabtu, 14 Februari 2027</text>
+  <text x="300" y="514" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#7D5260">Taman Bunga &amp; Pesta Kebun</text>
+  <rect x="195" y="605" width="210" height="46" rx="23" fill="#B84B68"/>
+  <text x="300" y="633" text-anchor="middle" font-family="sans-serif" font-size="12" letter-spacing="2" fill="#FFF8FA">BUKA UNDANGAN</text>
+</svg>

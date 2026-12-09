@@ -154,6 +154,34 @@ export const COLOR_PALETTES: ColorPaletteOption[] = [
     primaryFg: "#FFFFFF",
     border: "rgba(36, 33, 30, 0.18)",
   },
+  {
+    id: "malam-keemasan",
+    name: "Malam Keemasan",
+    tagline: "Hitam elegan & emas ballroom",
+    bg: "#161514",
+    surface: "#23201D",
+    card: "#1D1B18",
+    text: "#F7F2E8",
+    muted: "#B9AE9C",
+    accent: "#D4AF6A",
+    primary: "#C59B52",
+    primaryFg: "#161514",
+    border: "rgba(212, 175, 106, 0.35)",
+  },
+  {
+    id: "sogan-keraton",
+    name: "Sogan Keraton",
+    tagline: "Cokelat batik Jawa & emas klasik",
+    bg: "#FBF6EE",
+    surface: "#F0E3CE",
+    card: "#FFFDF9",
+    text: "#332112",
+    muted: "#6E5239",
+    accent: "#9C6B30",
+    primary: "#5C3A18",
+    primaryFg: "#FBF6EE",
+    border: "rgba(156, 107, 48, 0.36)",
+  },
 ];
 
 export const THEME_DEFAULT_PALETTE: Record<string, string> = {
@@ -163,6 +191,12 @@ export const THEME_DEFAULT_PALETTE: Record<string, string> = {
   "rona-blush": "rona-blush",
   "biru-samudra": "biru-samudra",
   "terracotta-senja": "terracotta-senja",
+  "jawa-keraton": "sogan-keraton",
+  "maroon-mahkota": "maroon-jawa",
+  "kubah-zamrud": "emerald-zamrud",
+  "lilac-impian": "lilac-lavender",
+  "malam-keemasan": "malam-keemasan",
+  "taman-sakura": "rona-blush",
 };
 
 export function resolveColorPalette(

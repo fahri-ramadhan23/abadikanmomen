@@ -620,12 +620,12 @@ export function InvitationBuilder({
 
             <div className="border-t border-gold/20 pt-6">
               <h3 className="font-heading text-xl font-semibold text-charcoal">
-                Palet Warna Undangan (10 Pilihan Warna)
+                Palet Warna Undangan (12 Pilihan Warna)
               </h3>
               <p className="mt-0.5 text-xs text-charcoal/65">
                 Sesuaikan nuansa warna latar, kartu, dan tombol pada undangan Anda.
               </p>
-              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
                 {COLOR_PALETTES.map((p) => {
                   const active = colorPalette === p.id;
                   return (

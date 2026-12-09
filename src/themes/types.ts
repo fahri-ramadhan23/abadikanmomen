@@ -3,7 +3,7 @@ import type { QuizQuestionItem } from "@/lib/palettes";
 export interface GameScoreView {
   id: string;
   guestName: string;
-  gameType: "QUIZ" | "BOUQUET";
+  gameType: "QUIZ" | "BOUQUET" | "MEMORY";
   score: number;
   createdAt: string;
 }

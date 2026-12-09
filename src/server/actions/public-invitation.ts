@@ -132,7 +132,7 @@ export async function submitPublicWishAction(rawInput: {
 export async function submitGameScoreAction(rawInput: {
   invitationId: string;
   guestName: string;
-  gameType: "QUIZ" | "BOUQUET";
+  gameType: "QUIZ" | "BOUQUET" | "MEMORY";
   score: number;
 }) {
   const cleanName = sanitizeText(rawInput.guestName ?? "", 80);
@@ -140,7 +140,12 @@ export async function submitGameScoreAction(rawInput: {
     return { ok: false, error: "Tuliskan nama Anda minimal 2 karakter." };
   }
 
-  const gameType = rawInput.gameType === "BOUQUET" ? "BOUQUET" : "QUIZ";
+  const gameType: "QUIZ" | "BOUQUET" | "MEMORY" =
+    rawInput.gameType === "BOUQUET"
+      ? "BOUQUET"
+      : rawInput.gameType === "MEMORY"
+        ? "MEMORY"
+        : "QUIZ";
   const clampedScore = Math.max(
     0,
     Math.min(500, Math.round(Number(rawInput.score) || 0))
@@ -185,7 +190,7 @@ export async function submitGameScoreAction(rawInput: {
     entry: {
       id: saved.id,
       guestName: saved.guestName,
-      gameType: gameType as "QUIZ" | "BOUQUET",
+      gameType,
       score: saved.score,
       createdAt: saved.createdAt.toISOString(),
     },

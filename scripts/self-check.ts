@@ -82,8 +82,8 @@ assert.equal(checkRateLimit(rlKey, 2, 10_000).allowed, false);
 // 6. Currency, catalog defaults, payment account, palettes, and modular theme registry
 assert.ok(formatRupiah(49000).includes("49.000"));
 assert.equal(DEFAULT_PACKAGES.length, 3);
-assert.equal(DEFAULT_THEMES.length, 6);
-assert.equal(COLOR_PALETTES.length, 10);
+assert.equal(DEFAULT_THEMES.length, 12);
+assert.equal(COLOR_PALETTES.length, 12);
 assert.ok(DEFAULT_PAYMENT_ACCOUNTS.includes("SeaBank 901944928020"));
 assert.ok(DEFAULT_PAYMENT_ACCOUNTS.includes("Moh Fahri Ramadhan"));
 assert.equal(resolveColorPalette("rona-blush", "klasik-emas").id, "rona-blush");

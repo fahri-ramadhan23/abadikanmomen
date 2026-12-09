@@ -238,7 +238,12 @@ export default async function PublicInvitationPage({
     gameScores: inv.gameScores.map((gs) => ({
       id: gs.id,
       guestName: gs.guestName,
-      gameType: gs.gameType === "BOUQUET" ? "BOUQUET" : "QUIZ",
+      gameType:
+        gs.gameType === "BOUQUET"
+          ? "BOUQUET"
+          : gs.gameType === "MEMORY"
+            ? "MEMORY"
+            : "QUIZ",
       score: gs.score,
       createdAt: gs.createdAt.toISOString(),
     })),
