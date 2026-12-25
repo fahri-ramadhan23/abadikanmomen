@@ -77,12 +77,12 @@ export const coupleStepSchema = z.object({
   groomNick: z.string().trim().min(1, "Nama panggilan pria wajib diisi.").max(40),
   groomParents: z.string().trim().max(200).optional().default(""),
   groomBio: z.string().trim().max(300).optional().default(""),
-  groomPhoto: z.string().max(500).nullable().optional(),
+  groomPhoto: z.string().max(750_000).nullable().optional(),
   brideName: z.string().trim().min(2, "Nama lengkap mempelai wanita wajib diisi.").max(120),
   brideNick: z.string().trim().min(1, "Nama panggilan wanita wajib diisi.").max(40),
   brideParents: z.string().trim().max(200).optional().default(""),
   brideBio: z.string().trim().max(300).optional().default(""),
-  bridePhoto: z.string().max(500).nullable().optional(),
+  bridePhoto: z.string().max(750_000).nullable().optional(),
 });
 
 export const eventItemSchema = z.object({
@@ -106,7 +106,7 @@ export const giftAccountItemSchema = z.object({
   provider: z.string().trim().min(2, "Nama bank / e-wallet / label alamat wajib diisi.").max(60),
   accountName: z.string().trim().min(2, "Nama penerima wajib diisi.").max(100),
   accountNumber: z.string().trim().min(4, "Nomor rekening atau alamat pengiriman wajib diisi.").max(240),
-  qrUrl: z.string().trim().max(500).nullable().optional(),
+  qrUrl: z.string().trim().max(750_000).nullable().optional(),
 });
 
 export const settingsStepSchema = z.object({
@@ -168,7 +168,7 @@ export const adminThemeSchema = z.object({
   id: z.string().min(1),
   name: z.string().trim().min(2).max(80),
   description: z.string().trim().min(4).max(300),
-  previewImage: z.string().trim().min(1).max(500),
+  previewImage: z.string().trim().min(1).max(750_000),
   accentColor: z.string().trim().regex(/^#[0-9A-Fa-f]{6}$/, "Gunakan format hex #RRGGBB."),
   isPremium: z.boolean().default(false),
   isActive: z.boolean().default(true),

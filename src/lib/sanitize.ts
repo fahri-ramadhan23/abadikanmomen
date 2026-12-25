@@ -20,10 +20,20 @@ export function sanitizeMultiline(input: string, maxLength = 2000): string {
     .slice(0, maxLength);
 }
 
+const SAFE_WEBP_DATA_URI = /^data:image\/webp;base64,[A-Za-z0-9+/=]+$/;
+const SAFE_AUDIO_DATA_URI = /^data:audio\/(?:mpeg|mp3|wav);base64,[A-Za-z0-9+/=]+$/;
+
 export function sanitizeUrl(input: string | null | undefined): string | null {
   if (!input) return null;
   const trimmed = input.trim();
   if (!trimmed) return null;
+
+  if (trimmed.length <= 750_000 && SAFE_WEBP_DATA_URI.test(trimmed)) {
+    return trimmed;
+  }
+  if (trimmed.length <= 3_500_000 && SAFE_AUDIO_DATA_URI.test(trimmed)) {
+    return trimmed;
+  }
 
   if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
     return trimmed.slice(0, 500);

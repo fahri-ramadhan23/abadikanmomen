@@ -152,10 +152,17 @@ export async function POST(request: Request) {
       }
 
       if (process.env.NODE_ENV === "production") {
-        return NextResponse.json(
-          { error: "Penyimpanan media Cloudinary belum dikonfigurasi." },
-          { status: 500 }
-        );
+        // shortcut: inline audio data URI fallback on serverless when Cloudinary env vars are not set; configure CLOUDINARY_* for CDN storage
+        if (rawBuffer.length > 2 * 1024 * 1024) {
+          return NextResponse.json(
+            { error: "Tanpa Cloudinary, ukuran MP3 maksimal 2 MB." },
+            { status: 400 }
+          );
+        }
+        const mime = file.type === "audio/wav" ? "audio/wav" : "audio/mpeg";
+        return NextResponse.json({
+          url: `data:${mime};base64,${rawBuffer.toString("base64")}`,
+        });
       }
 
       // shortcut: local disk upload fallback for local dev without Cloudinary keys; configure CLOUDINARY_* on Vercel
@@ -209,10 +216,20 @@ export async function POST(request: Request) {
     }
 
     if (process.env.NODE_ENV === "production") {
-      return NextResponse.json(
-        { error: "Penyimpanan gambar Cloudinary belum dikonfigurasi." },
-        { status: 500 }
-      );
+      // shortcut: inline compressed WebP data URI fallback on Vercel serverless until CLOUDINARY_* env vars are added
+      const compactWebp = await sharp(rawBuffer)
+        .rotate()
+        .resize({
+          width: 1080,
+          height: 1080,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .webp({ quality: 76 })
+        .toBuffer();
+      return NextResponse.json({
+        url: `data:image/webp;base64,${compactWebp.toString("base64")}`,
+      });
     }
 
     const filename = `${crypto.randomUUID()}.webp`;

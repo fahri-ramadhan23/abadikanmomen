@@ -3,8 +3,9 @@
 /.pnp
 .pnp.js
 
-# Next.js
+# Next.js & Vercel
 /.next/
+/.vercel
 /out/
 /build
 
