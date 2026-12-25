@@ -35,6 +35,9 @@ export const SALUTATION_PRESETS = {
   ISLAMI: {
     label: "Islami",
     greeting: "Assalamu’alaikum Warahmatullahi Wabarakatuh",
+    quote:
+      "“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”",
+    quoteSource: "QS. Ar-Rum: 21",
     openings: [
       "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu di hari bahagia kami.",
       "Maha Suci Allah yang telah mempertemukan dua hati dalam ikatan suci. Dengan penuh rasa syukur, kami bermaksud menyelenggarakan akad dan resepsi pernikahan putra-putri kami.",
@@ -47,6 +50,9 @@ export const SALUTATION_PRESETS = {
   UMUM: {
     label: "Umum / Nasional",
     greeting: "Salam Sejahtera bagi Kita Semua",
+    quote:
+      "“Cinta sejati bukanlah tentang menjadi sempurna, melainkan tentang dua insan yang belajar berjalan beriringan, saling menjaga, dan menua dalam keteduhan yang sama.”",
+    quoteSource: "Untaian Janji Pernikahan",
     openings: [
       "Dengan penuh sukacita dan kerendahan hati, kami mengundang Bapak/Ibu/Saudara/i untuk berbagi kebahagiaan pada perayaan pernikahan kami.",
       "Berawal dari pertemuan sederhana hingga janji sehidup semati, kami mengundang kehadiran Bapak/Ibu/Saudara/i untuk menyaksikan hari istimewa kami.",
@@ -59,6 +65,9 @@ export const SALUTATION_PRESETS = {
   KRISTIANI: {
     label: "Kristiani",
     greeting: "Salam Kasih dalam Tuhan",
+    quote:
+      "“Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.”",
+    quoteSource: "Matius 19:6",
     openings: [
       "Oleh kasih karunia dan penyertaan Tuhan yang mempertemukan kami, dengan penuh sukacita kami mengundang Bapak/Ibu/Saudara/i hadir dalam pemberkatan dan resepsi pernikahan kami.",
       "Tuhan membuat segala sesuatu indah pada waktunya. Dengan hati yang bersyukur, kami memohon kehadiran serta dukungan doa Bapak/Ibu/Saudara/i pada hari pernikahan kami.",
@@ -199,24 +208,32 @@ export type KnownThemeSlug =
   | "kubah-zamrud"
   | "lilac-impian"
   | "malam-keemasan"
-  | "taman-sakura";
+  | "taman-sakura"
+  | "minang-songket"
+  | "sunda-melati"
+  | "bali-pura"
+  | "monokrom-majalah";
 
 export type ThemeCategory =
-  | "Adat & Klasik"
+  | "Adat Nusantara"
   | "Romantis & Pastel"
-  | "Modern & Mewah"
+  | "Modern & Editorial"
   | "Natural & Islami";
 
 export const THEME_CATEGORIES: Record<KnownThemeSlug, ThemeCategory> = {
-  "klasik-emas": "Adat & Klasik",
-  "jawa-keraton": "Adat & Klasik",
-  "maroon-mahkota": "Adat & Klasik",
+  "klasik-emas": "Adat Nusantara",
+  "jawa-keraton": "Adat Nusantara",
+  "maroon-mahkota": "Adat Nusantara",
+  "minang-songket": "Adat Nusantara",
+  "sunda-melati": "Adat Nusantara",
+  "bali-pura": "Adat Nusantara",
   "rona-blush": "Romantis & Pastel",
   "lilac-impian": "Romantis & Pastel",
   "taman-sakura": "Romantis & Pastel",
-  "biru-samudra": "Modern & Mewah",
-  "malam-keemasan": "Modern & Mewah",
-  "minimalis-putih": "Modern & Mewah",
+  "biru-samudra": "Modern & Editorial",
+  "malam-keemasan": "Modern & Editorial",
+  "minimalis-putih": "Modern & Editorial",
+  "monokrom-majalah": "Modern & Editorial",
   "terracotta-senja": "Natural & Islami",
   "rustic-sage": "Natural & Islami",
   "kubah-zamrud": "Natural & Islami",
@@ -267,11 +284,41 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     slug: "jawa-keraton",
     name: "Jawa Keraton",
     description:
-      "inspirasi sogan batik Jawa dan keemasan keraton dengan siluet gunungan yang khidmat serta berwibawa.",
+      "Inspirasi sogan batik Jawa dan keemasan keraton dengan siluet gunungan yang khidmat serta berwibawa.",
     previewImage: "/images/themes/jawa-keraton.svg",
     accentColor: "#9C6B30",
     isPremium: true,
     sortOrder: 4,
+  },
+  {
+    slug: "sunda-melati",
+    name: "Sunda Melati",
+    description:
+      "Ronce melati putih gading dan hijau daun Priangan yang sejuk, santun, serta menenangkan hati.",
+    previewImage: "/images/themes/sunda-melati.svg",
+    accentColor: "#5F7D61",
+    isPremium: false,
+    sortOrder: 5,
+  },
+  {
+    slug: "minang-songket",
+    name: "Minang Songket",
+    description:
+      "Merah sirih Sumatera berpadu motif tenun songket emas dan siluet gonjong yang megah.",
+    previewImage: "/images/themes/minang-songket.svg",
+    accentColor: "#7C1820",
+    isPremium: true,
+    sortOrder: 6,
+  },
+  {
+    slug: "bali-pura",
+    name: "Bali Majapahit",
+    description:
+      "Hangatnya terakota batu alam, krem tropis, dan aksen ukiran emas bernuansa Pulau Dewata.",
+    previewImage: "/images/themes/bali-pura.svg",
+    accentColor: "#B86039",
+    isPremium: true,
+    sortOrder: 7,
   },
   {
     slug: "kubah-zamrud",
@@ -281,7 +328,7 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/kubah-zamrud.svg",
     accentColor: "#1B7359",
     isPremium: false,
-    sortOrder: 5,
+    sortOrder: 8,
   },
   {
     slug: "malam-keemasan",
@@ -291,7 +338,7 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/malam-keemasan.svg",
     accentColor: "#D4AF6A",
     isPremium: true,
-    sortOrder: 6,
+    sortOrder: 9,
   },
   {
     slug: "maroon-mahkota",
@@ -301,7 +348,7 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/maroon-mahkota.svg",
     accentColor: "#8E2233",
     isPremium: true,
-    sortOrder: 7,
+    sortOrder: 10,
   },
   {
     slug: "lilac-impian",
@@ -311,7 +358,7 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/lilac-impian.svg",
     accentColor: "#7B5EA7",
     isPremium: false,
-    sortOrder: 8,
+    sortOrder: 11,
   },
   {
     slug: "terracotta-senja",
@@ -320,8 +367,8 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
       "Sentuhan koral senja, krem peach, dan ornamen hangat yang hidup serta penuh karakter.",
     previewImage: "/images/themes/terracotta-senja.svg",
     accentColor: "#C85D3B",
-    isPremium: true,
-    sortOrder: 9,
+    isPremium: false,
+    sortOrder: 12,
   },
   {
     slug: "taman-sakura",
@@ -331,7 +378,7 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/taman-sakura.svg",
     accentColor: "#D46A84",
     isPremium: false,
-    sortOrder: 10,
+    sortOrder: 13,
   },
   {
     slug: "rustic-sage",
@@ -340,8 +387,8 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
       "Perpaduan hijau sage lembut dan krem alami untuk suasana pernikahan intim bernuansa taman.",
     previewImage: "/images/themes/rustic-sage.svg",
     accentColor: "#4F6658",
-    isPremium: true,
-    sortOrder: 11,
+    isPremium: false,
+    sortOrder: 14,
   },
   {
     slug: "minimalis-putih",
@@ -351,7 +398,17 @@ export const DEFAULT_THEMES: SeedThemeItem[] = [
     previewImage: "/images/themes/minimalis-putih.svg",
     accentColor: "#24211E",
     isPremium: false,
-    sortOrder: 12,
+    sortOrder: 15,
+  },
+  {
+    slug: "monokrom-majalah",
+    name: "Majalah Editorial",
+    description:
+      "Tata letak kontras hitam-putih bergaya sampul majalah kontemporer untuk pasangan urban.",
+    previewImage: "/images/themes/monokrom-majalah.svg",
+    accentColor: "#181818",
+    isPremium: true,
+    sortOrder: 16,
   },
 ];
 

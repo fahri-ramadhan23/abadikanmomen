@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none">
-    <rect width="480" height="600" fill="#EFE6DA"/>
-    <rect x="24" y="24" width="432" height="552" rx="18" stroke="#B8935A" stroke-opacity="0.45"/>
-    <circle cx="240" cy="215" r="72" fill="#2F3E36" fill-opacity="0.14" stroke="#B8935A"/>
-    <path d="M128 490 C135 375 185 335 240 335 C295 335 345 375 352 490" fill="#2F3E36" fill-opacity="0.18" stroke="#2F3E36" stroke-opacity="0.4"/>
-    <text x="240" y="538" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#24211E">Aras Pramudya</text>
-  </svg>
+  <rect width="480" height="600" fill="#F3ECE1"/>
+  <path d="M56 560 V220 C56 120 138 48 240 48 C342 48 424 120 424 220 V560 Z" fill="#FAF7F2" stroke="#B8935A" stroke-width="1.4"/>
+  <circle cx="240" cy="215" r="58" fill="#E6DDD0" stroke="#2F3E36" stroke-width="1.4"/>
+  <path d="M138 470 C148 362 192 322 240 322 C288 322 332 362 342 470 Z" fill="#2F3E36" fill-opacity="0.88"/>
+  <path d="M216 324 L240 385 L264 324" fill="#FAF7F2"/>
+  <path d="M236 338 L240 382 L244 338 Z" fill="#B8935A"/>
+  <path d="M90 130 Q115 105 135 120" stroke="#B8935A" stroke-opacity="0.55"/>
+  <text x="240" y="525" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#24211E">Mempelai Pria</text>
+</svg>

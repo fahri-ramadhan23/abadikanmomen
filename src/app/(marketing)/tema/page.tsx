@@ -5,9 +5,9 @@ import { ThemeCatalogGrid } from "@/components/marketing/theme-catalog-grid";
 import { EmptyState } from "@/components/ui/empty-state";
 
 export const metadata: Metadata = {
-  title: "Katalog 12 Tema & 12 Palet Warna Undangan",
+  title: "Katalog 16 Tema Adat Nusantara & Modern",
   description:
-    "Jelajahi 12 koleksi desain tema undangan pernikahan digital mulai dari Adat Jawa, Maroon, Islami Zamrud, Ballroom Malam Keemasan, Pastel Korea, hingga Minimalis.",
+    "Jelajahi 16 koleksi desain undangan pernikahan digital: Adat Jawa, Sunda Melati, Minang Songket, Bali, Maroon, Islami Zamrud, Ballroom Malam, Pastel Korea, hingga Editorial.",
 };
 
 export const dynamic = "force-dynamic";
@@ -22,15 +22,15 @@ export default async function TemaCatalogPage() {
     <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-xs uppercase tracking-[0.24em] text-gold">
-          12 Desain &times; 12 Palet Warna
+          16 Desain &times; 14 Palet Warna
         </p>
         <h1 className="mt-3 font-heading text-4xl font-semibold text-charcoal sm:text-5xl">
-          Pilih Gaya Sesuai Selera Pernikahanmu
+          Pilih Gaya Sesuai Adat &amp; Selera Pernikahanmu
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-charcoal/75 sm:text-base">
-          Mulai dari khidmatnya Adat Keraton &amp; Maroon, teduhnya Kubah
-          Zamrud Islami, mewahnya Malam Keemasan Ballroom, manisnya Lilac
-          Pastel, hingga Minimalis Modern.
+          Mulai dari khidmatnya Adat Jawa, Sunda Melati, Minang Songket, &amp;
+          Bali, teduhnya Kubah Zamrud Islami, mewahnya Malam Keemasan Ballroom,
+          manisnya Lilac Pastel, hingga Majalah Editorial Modern.
         </p>
       </div>
 

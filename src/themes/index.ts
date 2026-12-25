@@ -12,6 +12,10 @@ import { KubahZamrudTheme } from "@/themes/kubah-zamrud";
 import { LilacImpianTheme } from "@/themes/lilac-impian";
 import { MalamKeemasanTheme } from "@/themes/malam-keemasan";
 import { TamanSakuraTheme } from "@/themes/taman-sakura";
+import { MinangSongketTheme } from "@/themes/minang-songket";
+import { SundaMelatiTheme } from "@/themes/sunda-melati";
+import { BaliPuraTheme } from "@/themes/bali-pura";
+import { MonokromMajalahTheme } from "@/themes/monokrom-majalah";
 import { SALUTATION_PRESETS, type KnownThemeSlug } from "@/lib/constants";
 import {
   THEME_DEFAULT_PALETTE,
@@ -34,6 +38,10 @@ export const THEME_COMPONENTS: Record<
   "lilac-impian": LilacImpianTheme,
   "malam-keemasan": MalamKeemasanTheme,
   "taman-sakura": TamanSakuraTheme,
+  "minang-songket": MinangSongketTheme,
+  "sunda-melati": SundaMelatiTheme,
+  "bali-pura": BaliPuraTheme,
+  "monokrom-majalah": MonokromMajalahTheme,
 };
 
 export function resolveThemeComponent(
@@ -160,6 +168,14 @@ export function buildDemoInvitationData(
         provider: "SeaBank",
         accountName: "Moh Fahri Ramadhan",
         accountNumber: "901944928020",
+        qrUrl: null,
+      },
+      {
+        id: "gf-2",
+        type: "BANK",
+        provider: "Alamat Kirim Kado",
+        accountName: "Nadia Kusumawardhani (0822-4406-4855)",
+        accountNumber: "Jl. Kaliurang Km 7, Condongcatur, Sleman, DI Yogyakarta",
         qrUrl: null,
       },
     ],

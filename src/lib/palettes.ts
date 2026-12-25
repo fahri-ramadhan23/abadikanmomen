@@ -182,6 +182,34 @@ export const COLOR_PALETTES: ColorPaletteOption[] = [
     primaryFg: "#FBF6EE",
     border: "rgba(156, 107, 48, 0.36)",
   },
+  {
+    id: "songket-emas",
+    name: "Songket Minang",
+    tagline: "Merah sirih & benang emas tenun",
+    bg: "#FCF5F2",
+    surface: "#F5E2DA",
+    card: "#FFFDFB",
+    text: "#3B1214",
+    muted: "#7A4346",
+    accent: "#B8832E",
+    primary: "#7C1820",
+    primaryFg: "#FFF9F2",
+    border: "rgba(184, 131, 46, 0.38)",
+  },
+  {
+    id: "melati-priangan",
+    name: "Melati Priangan",
+    tagline: "Putih melati Sunda & hijau daun",
+    bg: "#F9FAF6",
+    surface: "#ECEFE4",
+    card: "#FFFFFF",
+    text: "#1F2E23",
+    muted: "#586D5D",
+    accent: "#5F7D61",
+    primary: "#2C4734",
+    primaryFg: "#F9FAF6",
+    border: "rgba(95, 125, 97, 0.32)",
+  },
 ];
 
 export const THEME_DEFAULT_PALETTE: Record<string, string> = {
@@ -197,6 +225,10 @@ export const THEME_DEFAULT_PALETTE: Record<string, string> = {
   "lilac-impian": "lilac-lavender",
   "malam-keemasan": "malam-keemasan",
   "taman-sakura": "rona-blush",
+  "minang-songket": "songket-emas",
+  "sunda-melati": "melati-priangan",
+  "bali-pura": "terracotta-senja",
+  "monokrom-majalah": "minimalis-monokrom",
 };
 
 export function resolveColorPalette(

@@ -14,9 +14,9 @@ import { cn } from "@/lib/utils";
 
 const FILTER_TABS: Array<"Semua" | ThemeCategory> = [
   "Semua",
-  "Adat & Klasik",
+  "Adat Nusantara",
   "Romantis & Pastel",
-  "Modern & Mewah",
+  "Modern & Editorial",
   "Natural & Islami",
 ];
 
@@ -66,7 +66,7 @@ export function ThemeCatalogGrid({
       <div className="rounded-2xl border border-gold/25 bg-white/85 p-4 text-center">
         <p className="text-xs font-medium text-charcoal/75">
           Setiap tema di bawah juga mendukung{" "}
-          <strong className="text-charcoal">12 Palet Warna Kustom</strong> —
+          <strong className="text-charcoal">14 Palet Warna Kustom</strong> —
           klik warna untuk mencoba langsung:
         </p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">

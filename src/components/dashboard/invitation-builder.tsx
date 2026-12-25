@@ -620,7 +620,7 @@ export function InvitationBuilder({
 
             <div className="border-t border-gold/20 pt-6">
               <h3 className="font-heading text-xl font-semibold text-charcoal">
-                Palet Warna Undangan (12 Pilihan Warna)
+                Palet Warna Undangan (14 Pilihan Warna)
               </h3>
               <p className="mt-0.5 text-xs text-charcoal/65">
                 Sesuaikan nuansa warna latar, kartu, dan tombol pada undangan Anda.
@@ -1428,34 +1428,58 @@ export function InvitationBuilder({
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
                 <h2 className="font-heading text-2xl font-semibold text-charcoal">
-                  Langkah 6: Amplop Digital &amp; Kode QR
+                  Langkah 6: Amplop Digital, QR &amp; Alamat Kado
                 </h2>
                 <p className="mt-1 text-sm text-charcoal/70">
-                  Tambahkan rekening bank atau dompet digital bagi kerabat yang
-                  ingin mengirimkan tanda kasih.
+                  Tambahkan rekening bank, e-wallet, atau alamat rumah penerima
+                  kado pernikahan.
                 </p>
               </div>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  setGiftAccounts((prev) => [
-                    ...prev,
-                    {
-                      key: `${Date.now()}-${prev.length}`,
-                      type: "BANK",
-                      provider: "",
-                      accountName: "",
-                      accountNumber: "",
-                      qrUrl: null,
-                    },
-                  ])
-                }
-              >
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                Tambah Rekening / E-Wallet
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    setGiftAccounts((prev) => [
+                      ...prev,
+                      {
+                        key: `${Date.now()}-${prev.length}`,
+                        type: "BANK",
+                        provider: "",
+                        accountName: "",
+                        accountNumber: "",
+                        qrUrl: null,
+                      },
+                    ])
+                  }
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Tambah Rekening / E-Wallet
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() =>
+                    setGiftAccounts((prev) => [
+                      ...prev,
+                      {
+                        key: `${Date.now()}-${prev.length}`,
+                        type: "BANK",
+                        provider: "Alamat Kirim Kado",
+                        accountName:
+                          couple.brideName || couple.groomName || "Mempelai",
+                        accountNumber: "",
+                        qrUrl: null,
+                      },
+                    ])
+                  }
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Alamat Kirim Kado
+                </Button>
+              </div>
             </div>
 
             {giftAccounts.length === 0 ? (

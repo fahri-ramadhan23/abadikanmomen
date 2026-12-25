@@ -17,6 +17,8 @@ import { WeddingGamesSection } from "@/themes/shared/wedding-games";
 import {
   AddToCalendarLink,
   DressCodeAndStreamSection,
+  GuestCheckInPass,
+  SacredQuoteSection,
 } from "@/themes/shared/event-extras";
 import { resolveColorPalette } from "@/lib/palettes";
 import { formatIndonesianDate } from "@/lib/utils";
@@ -131,6 +133,10 @@ export function MinimalisPutihTheme({
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal/75">
             {invitation.openingText}
           </p>
+          <SacredQuoteSection
+            salutation={invitation.salutation}
+            palette={palette}
+          />
         </Reveal>
 
         {/* Couple Asymmetric Grid */}
@@ -252,6 +258,15 @@ export function MinimalisPutihTheme({
           <DressCodeAndStreamSection
             dressCode={invitation.dressCode}
             liveStreamUrl={invitation.liveStreamUrl}
+            palette={palette}
+          />
+          <GuestCheckInPass
+            slug={invitation.slug}
+            guestName={guestName}
+            coupleShort={coupleShort}
+            eventDateLabel={
+              primaryEvent ? formatIndonesianDate(primaryEvent.date) : undefined
+            }
             palette={palette}
           />
         </Reveal>

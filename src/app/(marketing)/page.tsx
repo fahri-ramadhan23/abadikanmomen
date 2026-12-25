@@ -37,6 +37,8 @@ import {
 } from "@/components/ui/accordion";
 import { ThemeCard } from "@/components/marketing/theme-card";
 import { PackageCard } from "@/components/marketing/package-card";
+import { LiveCoverSimulator } from "@/components/marketing/live-cover-simulator";
+import { PriceComparisonTable } from "@/components/marketing/price-comparison-table";
 
 export const dynamic = "force-dynamic";
 
@@ -72,7 +74,7 @@ export default async function LandingPage() {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-charcoal shadow-sm">
               <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              <span>12 Desain Tema &bull; 12 Palet Warna &bull; 3 Mini-Game Tamu</span>
+              <span>16 Desain Adat &amp; Modern &bull; 14 Warna &bull; Mulai Rp49.000</span>
             </div>
             <h1 className="mt-5 font-heading text-4xl font-semibold leading-[1.1] text-charcoal xs:text-5xl lg:text-6xl">
               Kabar Bahagia yang Tersampaikan dengan Anggun dan Berkesan
@@ -88,7 +90,7 @@ export default async function LandingPage() {
                 <Link href="/register">Buat Undangan Sekarang</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="/tema">Lihat 12 Desain Tema</Link>
+                <Link href="/tema">Lihat 16 Desain Tema</Link>
               </Button>
               <Button size="lg" variant="ghost" asChild>
                 <Link href="/aras-dan-nadia?to=Tamu+Kehormatan">
@@ -107,7 +109,7 @@ export default async function LandingPage() {
               <div>
                 <dt className="text-xs text-charcoal/60">Variasi Gaya</dt>
                 <dd className="mt-0.5 font-heading text-2xl font-semibold text-charcoal">
-                  144 Warna
+                  224 Warna
                 </dd>
               </div>
               <div>
@@ -199,6 +201,13 @@ export default async function LandingPage() {
         </div>
       </section>
 
+      {/* Interactive Live Studio Simulator */}
+      <section className="border-b border-gold/20 bg-ivory py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <LiveCoverSimulator waNumber={site.waNumber} />
+        </div>
+      </section>
+
       {/* Section 3: Cara kerja 3 langkah */}
       <section
         id="cara-kerja"
@@ -259,7 +268,7 @@ export default async function LandingPage() {
 
           <div className="mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-gold/25 bg-white/80 p-3.5">
             <span className="mr-1 text-xs font-medium text-charcoal/70">
-              Coba 12 Palet Warna:
+              Coba 14 Palet Warna:
             </span>
             {COLOR_PALETTES.map((p) => (
               <Link
@@ -421,6 +430,9 @@ export default async function LandingPage() {
                 </p>
               </div>
             </div>
+          </div>
+          <div className="mt-10">
+            <PriceComparisonTable />
           </div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import {
   getPublicSiteConfig,
 } from "@/server/queries/public";
 import { PackageCard } from "@/components/marketing/package-card";
+import { PriceComparisonTable } from "@/components/marketing/price-comparison-table";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Card } from "@/components/ui/card";
 
@@ -57,7 +58,11 @@ export default async function HargaPage() {
         )}
       </div>
 
-      <Card className="mx-auto mt-14 max-w-4xl border-gold/25 bg-sand/40 p-6 sm:p-8">
+      <div className="mt-14">
+        <PriceComparisonTable />
+      </div>
+
+      <Card className="mx-auto mt-10 max-w-4xl border-gold/25 bg-sand/40 p-6 sm:p-8">
         <h2 className="font-heading text-2xl font-semibold text-charcoal">
           Informasi Pembayaran &amp; Aktivasi
         </h2>

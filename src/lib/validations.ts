@@ -103,9 +103,9 @@ export const loveStoryItemSchema = z.object({
 
 export const giftAccountItemSchema = z.object({
   type: z.enum(["BANK", "EWALLET"]),
-  provider: z.string().trim().min(2, "Nama bank / e-wallet wajib diisi.").max(60),
-  accountName: z.string().trim().min(2, "Nama pemilik rekening wajib diisi.").max(100),
-  accountNumber: z.string().trim().min(4, "Nomor rekening / akun wajib diisi.").max(50),
+  provider: z.string().trim().min(2, "Nama bank / e-wallet / label alamat wajib diisi.").max(60),
+  accountName: z.string().trim().min(2, "Nama penerima wajib diisi.").max(100),
+  accountNumber: z.string().trim().min(4, "Nomor rekening atau alamat pengiriman wajib diisi.").max(240),
   qrUrl: z.string().trim().max(500).nullable().optional(),
 });
 

@@ -38,13 +38,23 @@ export function PackageCard({ pkg, waNumber }: PackageCardProps) {
 
         <p className="mt-2 text-sm text-charcoal/70">{pkg.description}</p>
 
-        <div className="mt-6 flex items-baseline gap-1.5 border-b border-gold/20 pb-6">
-          <span className="font-heading text-4xl font-semibold text-charcoal sm:text-5xl">
-            {formatRupiah(pkg.price)}
-          </span>
-          <span className="text-xs text-charcoal/60">
-            / {pkg.durationMonths} bulan aktif
-          </span>
+        <div className="mt-6 border-b border-gold/20 pb-6">
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-charcoal/45 line-through">
+              {formatRupiah(Math.round(pkg.price * 2.1))}
+            </span>
+            <span className="rounded-full bg-deep-green/10 px-2 py-0.5 text-[11px] font-medium text-deep-green">
+              Hemat Lebih dari 50%
+            </span>
+          </div>
+          <div className="mt-1 flex items-baseline gap-1.5">
+            <span className="font-heading text-4xl font-semibold text-charcoal sm:text-5xl">
+              {formatRupiah(pkg.price)}
+            </span>
+            <span className="text-xs text-charcoal/60">
+              / {pkg.durationMonths} bulan aktif
+            </span>
+          </div>
         </div>
 
         <ul className="mt-6 space-y-3 text-sm text-charcoal/85">

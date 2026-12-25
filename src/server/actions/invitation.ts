@@ -495,7 +495,7 @@ export async function saveStepGiftsAction(
       type: parsed.data.type,
       provider: sanitizeText(parsed.data.provider, 60),
       accountName: sanitizeText(parsed.data.accountName, 100),
-      accountNumber: sanitizeText(parsed.data.accountNumber, 50),
+      accountNumber: sanitizeText(parsed.data.accountNumber, 240),
       qrUrl: sanitizeUrl(parsed.data.qrUrl),
     });
   }

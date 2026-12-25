@@ -155,7 +155,7 @@ export function NewInvitationStarter({
 
         <div className="mt-8 border-t border-gold/20 pt-6">
           <h3 className="font-heading text-xl font-semibold text-charcoal">
-            Pilih Palet Warna Undangan (12 Warna Tersedia)
+            Pilih Palet Warna Undangan (14 Warna Tersedia)
           </h3>
           <p className="mt-0.5 text-xs text-charcoal/65">
             Bebas padukan tema pilihan Anda dengan nuansa warna favorit.

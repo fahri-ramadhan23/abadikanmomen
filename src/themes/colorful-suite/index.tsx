@@ -18,6 +18,8 @@ import { WeddingGamesSection } from "@/themes/shared/wedding-games";
 import {
   AddToCalendarLink,
   DressCodeAndStreamSection,
+  GuestCheckInPass,
+  SacredQuoteSection,
 } from "@/themes/shared/event-extras";
 import { formatIndonesianDate } from "@/lib/utils";
 import { SITE_NAME } from "@/lib/constants";
@@ -299,6 +301,11 @@ export function ColorfulSuiteTheme({
               {invitation.openingText}
             </p>
 
+            <SacredQuoteSection
+              salutation={invitation.salutation}
+              palette={palette}
+            />
+
             <div className="mt-12 grid gap-10 md:grid-cols-2">
               <div>
                 <div
@@ -471,6 +478,16 @@ export function ColorfulSuiteTheme({
             <DressCodeAndStreamSection
               dressCode={invitation.dressCode}
               liveStreamUrl={invitation.liveStreamUrl}
+              palette={palette}
+            />
+
+            <GuestCheckInPass
+              slug={invitation.slug}
+              guestName={guestName}
+              coupleShort={coupleShort}
+              eventDateLabel={
+                primaryEvent ? formatIndonesianDate(primaryEvent.date) : undefined
+              }
               palette={palette}
             />
           </div>

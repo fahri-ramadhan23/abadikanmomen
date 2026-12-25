@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none">
-    <rect width="480" height="600" fill="#F5EAE4"/>
-    <rect x="24" y="24" width="432" height="552" rx="18" stroke="#B8935A" stroke-opacity="0.45"/>
-    <circle cx="240" cy="215" r="72" fill="#B8935A" fill-opacity="0.16" stroke="#B8935A"/>
-    <path d="M134 490 C145 380 190 340 240 340 C290 340 335 380 346 490" fill="#E8CFC4" stroke="#B8935A" stroke-opacity="0.6"/>
-    <text x="240" y="538" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#24211E">Nadia Kusumawardhani</text>
-  </svg>
+  <rect width="480" height="600" fill="#F7ECE8"/>
+  <path d="M56 560 V220 C56 120 138 48 240 48 C342 48 424 120 424 220 V560 Z" fill="#FFFDFB" stroke="#B8935A" stroke-width="1.4"/>
+  <path d="M168 220 C168 158 312 158 312 220 L332 385 L148 385 Z" fill="#EFE4DC"/>
+  <circle cx="240" cy="218" r="54" fill="#F5E6DF" stroke="#B8935A" stroke-width="1.4"/>
+  <path d="M142 470 C158 368 196 332 240 332 C284 332 322 368 338 470 Z" fill="#E8CFC4" stroke="#B8935A" stroke-width="1.2"/>
+  <circle cx="215" cy="164" r="5" fill="#FAF7F2" stroke="#B8935A"/>
+  <circle cx="240" cy="158" r="6" fill="#FAF7F2" stroke="#B8935A"/>
+  <circle cx="265" cy="164" r="5" fill="#FAF7F2" stroke="#B8935A"/>
+  <text x="240" y="525" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#24211E">Mempelai Wanita</text>
+</svg>

@@ -17,6 +17,8 @@ import { WeddingGamesSection } from "@/themes/shared/wedding-games";
 import {
   AddToCalendarLink,
   DressCodeAndStreamSection,
+  GuestCheckInPass,
+  SacredQuoteSection,
 } from "@/themes/shared/event-extras";
 import { resolveColorPalette } from "@/lib/palettes";
 import { formatIndonesianDate } from "@/lib/utils";
@@ -157,6 +159,10 @@ export function KlasikEmasTheme({
             <p className="text-sm leading-relaxed text-charcoal/80 sm:text-base">
               {invitation.openingText}
             </p>
+            <SacredQuoteSection
+              salutation={invitation.salutation}
+              palette={palette}
+            />
           </Reveal>
 
           {/* Couple Profiles */}
@@ -300,6 +306,15 @@ export function KlasikEmasTheme({
               <DressCodeAndStreamSection
                 dressCode={invitation.dressCode}
                 liveStreamUrl={invitation.liveStreamUrl}
+                palette={palette}
+              />
+              <GuestCheckInPass
+                slug={invitation.slug}
+                guestName={guestName}
+                coupleShort={coupleShort}
+                eventDateLabel={
+                  primaryEvent ? formatIndonesianDate(primaryEvent.date) : undefined
+                }
                 palette={palette}
               />
             </Reveal>
